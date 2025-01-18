@@ -4,6 +4,21 @@ using UnityEngine;
 
 public class TriggerScript : MonoBehaviour
 {
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("OnTriggerEnter2D");
+    }
+
+    void OnTriggerExit2D(Collider2D collider)
+    {
+        Debug.Log("OnTriggerExit2D");
+    }
+
+    void OnTriggerStay2D(Collider2D collider)
+    {
+        Debug.Log("OnTriggerStay2D");
+    }
+
     // Start is called before the first frame update
     void Start()
     {
