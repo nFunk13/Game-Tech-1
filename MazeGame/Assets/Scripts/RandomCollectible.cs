@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class RandomCollectible : MonoBehaviour
 {
+    void OnTriggerEnter2D(Collider2D collider)
+    {
+        RepositionCollectible();
+    }
 
     void RepositionCollectible()
     {
@@ -11,22 +15,5 @@ public class RandomCollectible : MonoBehaviour
         float newY = Random.Range(-3, 3);
         Vector2 newPos = new Vector2(newX, newY);
         transform.position = newPos;
-    }
-
-    void OnTriggerEnter2D(Collider2D collider)
-    {
-        RepositionCollectible();
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
