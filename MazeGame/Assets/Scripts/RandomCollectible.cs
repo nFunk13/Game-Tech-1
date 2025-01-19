@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class RandomCollectible : MonoBehaviour
@@ -15,5 +16,6 @@ public class RandomCollectible : MonoBehaviour
         float newY = Random.Range(-3, 3);
         Vector2 newPos = new Vector2(newX, newY);
         transform.position = newPos;
+        GameObject.Find("Score_Canvas").GetComponent<ScoreScript> ().AddScore();
     }
 }
