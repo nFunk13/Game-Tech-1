@@ -4,13 +4,11 @@ using UnityEngine;
 
 public class DestroyWall : MonoBehaviour
 {
-    void OnTriggerEnter2D(Collider2D collider)
-    {
-        WallDestruction();
-    }
+    public GameObject DestroiedObject;
 
-    public void WallDestruction()
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        Destroy(gameObject);
+        Debug.Log("OnCollisionEnter2d");
+        Destroy(DestroiedObject);
     }
 }
