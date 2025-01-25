@@ -5,18 +5,14 @@ using UnityEngine;
 
 public class RandomCollectible : MonoBehaviour
 {
-    public GameObject Wall;
-    public GameObject DestroyableWall;
-    public GameObject MovingObject;
-
+    
     void OnTriggerEnter2D(Collider2D collider)
     {
         RepositionCollectible();
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        
+        if (collider.gameObject.tag == "Wall")
+        {
+            collider.gameObject.GetComponent<RandomCollectible>().RepositionCollectible();
+        }
     }
 
     void RepositionCollectible()
