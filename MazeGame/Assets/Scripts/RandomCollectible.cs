@@ -13,7 +13,8 @@ public class RandomCollectible : MonoBehaviour
         
         if (collider.gameObject.tag == "Wall")
         {
-            collider.gameObject.GetComponent<RandomCollectible>().RepositionCollectible();
+            Debug.Log("WallTouched");
+            RepositionCollectible();
         }
     }
 

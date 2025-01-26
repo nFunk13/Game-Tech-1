@@ -7,13 +7,6 @@ public class SceneSwitch : MonoBehaviour
 {
     public string sceneName;
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if(collision.gameObject.tag == "Player")
-        {
-            SceneManager.LoadScene(sceneName);
-        }
-    }
     // Update is called once per frame
     void Update()
     {
