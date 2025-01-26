@@ -6,19 +6,22 @@ using UnityEngine.SceneManagement;
 
 public class RandomCollectible : MonoBehaviour
 {
-    
-    void OnTriggerEnter2D(Collider2D collider)
+
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        RepositionCollectible();
-        
-        if (collider.gameObject.tag == "Wall")
+        if (collision.gameObject.tag == "Wall")
         {
             Debug.Log("WallTouched");
             RepositionCollectible();
         }
     }
 
-    void RepositionCollectible()
+    void OnTriggerEnter2D(Collider2D collider)
+    {
+        RepositionCollectible();
+    }
+
+    public void RepositionCollectible()
     {
         float newX = Random.Range(-31, 43);
         float newY = Random.Range(-23, 39);
