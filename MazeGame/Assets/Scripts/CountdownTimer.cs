@@ -30,5 +30,4 @@ public class CountdownTimer : MonoBehaviour
     {
         SceneManager.LoadScene(SceneName);
     }
-
 }
