@@ -16,6 +16,22 @@ public class RandomCollectible : MonoBehaviour
         }
     }
 
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == "Wall")
+        {
+            Debug.Log("Inside Wall");
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == "Wall")
+        {
+            Debug.Log("Inside Wall");
+        }
+    }
+
     void OnTriggerEnter2D(Collider2D collider)
     {
         RepositionCollectible();
