@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Game_Scene.unity
     guid: 75447ff60804e0546b3c6942c8ece67a
   - enabled: 1
-    path: Assets/Scenes/End_Scene.unity
+    path: Assets/Scenes/Lose_Scene.unity
+    guid: 8f89a58d3444f474286e80dd871b6f8e
+  - enabled: 1
+    path: Assets/Scenes/Win_Screne.unity
     guid: c149bd050ca07b5419dcc73257bda60a
   m_configObjects: {}
