@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class RandomCollectible : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class RandomCollectible : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collider)
     {
         RepositionCollectible();
+        
         if (collider.gameObject.tag == "Wall")
         {
             collider.gameObject.GetComponent<RandomCollectible>().RepositionCollectible();
