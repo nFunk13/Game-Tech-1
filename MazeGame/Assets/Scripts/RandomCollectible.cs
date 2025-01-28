@@ -9,11 +9,7 @@ public class RandomCollectible : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Wall")
-        {
-            Debug.Log("WallTouched");
-            RepositionCollectible();
-        }
+        RepositionCollectible();
     }
 
     public void RepositionCollectible()
