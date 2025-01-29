@@ -13,6 +13,10 @@ public class ScoreScript : MonoBehaviour
 
     private void Start()
     {
+        if (SceneManager.GetActiveScene().name == "Start_Scene")
+        {
+            CurrentScore.totalScore = 0;
+        }
         score = CurrentScore.totalScore;
         scoreText.text = score.ToString();
     }
