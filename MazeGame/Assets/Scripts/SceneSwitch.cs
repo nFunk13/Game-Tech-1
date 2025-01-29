@@ -17,6 +17,10 @@ public class SceneSwitch : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            if (SceneManager.GetActiveScene().name == "Start_Scene")
+            {
+                CurrentScore.totalScore = 0;
+            }
             //Change the scene name depending on which script you are on.
             //Note that this will require that each sceneManager has a string
             //typed into the Unity Inspector for sceneName

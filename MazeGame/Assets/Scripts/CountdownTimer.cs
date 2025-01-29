@@ -11,6 +11,7 @@ public class CountdownTimer : MonoBehaviour
     public string SceneName;
     private void Update()
     {
+
         if (RemainingTime > 0)
         {
             RemainingTime -= Time.deltaTime;
