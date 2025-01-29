@@ -19,7 +19,7 @@ public class ScoreScript : MonoBehaviour
 
     private void Update()
     {
-        if (SceneManager.GetActiveScene().name == "Win_Scene")
+        if (SceneManager.GetActiveScene().name == "Start_Scene")
         {
             CurrentScore.totalScore = 0;
         }
