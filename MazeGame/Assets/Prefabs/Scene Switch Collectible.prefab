@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 883171624849178066}
   - component: {fileID: 2183001766759536719}
   - component: {fileID: 8268335348378918105}
-  - component: {fileID: 6432113241961700717}
+  - component: {fileID: 6723889183584170449}
+  - component: {fileID: -7371967151659789862}
   m_Layer: 0
   m_Name: Scene Switch Collectible
   m_TagString: Collectible
@@ -30,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 811501180162107122}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.73, y: -0.08, z: 0}
+  m_LocalPosition: {x: 7.7, y: 41.6, z: 0}
   m_LocalScale: {x: 0.44303495, y: 0.44303495, z: 0.44303495}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: a617eb629589ad11694b6da484fa2f05, type: 3}
-  m_Color: {r: 1, g: 0.42745098, b: 0, a: 1}
+  m_Color: {r: 1, g: 0.42834565, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -176,7 +177,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9043db030838dd84ebb1e01e1b00f3a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6432113241961700717
+--- !u!114 &6723889183584170449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811501180162107122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9c0c13184ba6e343a57bfd5a1d60af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneName: Win_Scene
+--- !u!114 &-7371967151659789862
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

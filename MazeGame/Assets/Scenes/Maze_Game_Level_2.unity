@@ -134,18 +134,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Switch Collectible
       objectReference: {fileID: 0}
-    - target: {fileID: 4782901613224903141, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
-      propertyPath: m_Color.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4782901613224903141, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
-      propertyPath: m_Color.g
-      value: 0.42834565
-      objectReference: {fileID: 0}
-    - target: {fileID: 4782901613224903141, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.7
@@ -186,33 +174,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 6432113241961700717, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 811501180162107122, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 97616405}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
---- !u!1 &97616390 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 811501180162107122, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
-  m_PrefabInstance: {fileID: 97616389}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &97616405
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97616390}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9c0c13184ba6e343a57bfd5a1d60af5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneName: Win_Scene
 --- !u!1 &218688359
 GameObject:
   m_ObjectHideFlags: 0
@@ -264,6 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 218688362}
+  totalScore: 0
 --- !u!114 &218688362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -650,6 +617,7 @@ GameObject:
   - component: {fileID: 1107788114}
   - component: {fileID: 1107788113}
   - component: {fileID: 1107788117}
+  - component: {fileID: 1107788118}
   m_Layer: 5
   m_Name: Score_Canvas
   m_TagString: Untagged
@@ -753,6 +721,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 218688362}
+  totalScore: 0
+--- !u!114 &1107788118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107788112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83430d8968e8ec3448d984c226048eaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1170125849
 GameObject:
   m_ObjectHideFlags: 0
@@ -953,6 +934,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 1172411067}
+  totalScore: 0
 --- !u!222 &1172411069
 CanvasRenderer:
   m_ObjectHideFlags: 0

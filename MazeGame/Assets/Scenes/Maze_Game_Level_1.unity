@@ -234,6 +234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 218688362}
+  totalScore: 0
 --- !u!114 &218688362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -392,7 +393,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c4c1a64da70f9fe41b68bb187ee88c5c, type: 3}
---- !u!1001 &339422666
+--- !u!1001 &325467233
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -404,13 +405,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Switch Collectible
       objectReference: {fileID: 0}
+    - target: {fileID: 6723889183584170449, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: sceneName
+      value: Maze_Game_Level_2
+      objectReference: {fileID: 0}
     - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -43.969265
+      value: -43.87308
       objectReference: {fileID: 0}
     - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -17.820595
+      value: -17.532
       objectReference: {fileID: 0}
     - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -616,6 +621,7 @@ GameObject:
   - component: {fileID: 1107788114}
   - component: {fileID: 1107788113}
   - component: {fileID: 1107788117}
+  - component: {fileID: 1107788118}
   m_Layer: 5
   m_Name: Score_Canvas
   m_TagString: Untagged
@@ -719,6 +725,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 218688362}
+  totalScore: 0
+--- !u!114 &1107788118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107788112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83430d8968e8ec3448d984c226048eaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1170125849
 GameObject:
   m_ObjectHideFlags: 0
@@ -919,6 +938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 1172411067}
+  totalScore: 0
 --- !u!222 &1172411069
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1122,6 +1142,67 @@ Transform:
   - {fileID: 1408571828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1396068863
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 811501180162107122, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_Name
+      value: Scene Switch Collectible (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6723889183584170449, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: sceneName
+      value: Maze_Game_Level_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478947226787280557, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4ed80ac6e5306f44ad796f12607e47d, type: 3}
 --- !u!1 &1408571827
 GameObject:
   m_ObjectHideFlags: 0
@@ -29322,4 +29403,5 @@ SceneRoots:
   - {fileID: 18493668}
   - {fileID: 1931855878}
   - {fileID: 1485744722}
-  - {fileID: 339422666}
+  - {fileID: 325467233}
+  - {fileID: 1396068863}

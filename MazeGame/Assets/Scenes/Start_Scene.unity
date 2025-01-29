@@ -301,7 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 763d4f98c6637a643899bc39c6c37db4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Maze_Game_Level_2
+  sceneName: Maze_Game_Level_1
 --- !u!1 &1466225593
 GameObject:
   m_ObjectHideFlags: 0
