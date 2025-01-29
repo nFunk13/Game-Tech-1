@@ -234,7 +234,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 218688362}
-  totalScore: 0
 --- !u!114 &218688362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -725,7 +724,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 218688362}
-  totalScore: 0
 --- !u!114 &1107788118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -938,7 +936,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 1172411067}
-  totalScore: 0
 --- !u!222 &1172411069
 CanvasRenderer:
   m_ObjectHideFlags: 0

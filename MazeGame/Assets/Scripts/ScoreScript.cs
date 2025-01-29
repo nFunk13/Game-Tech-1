@@ -10,11 +10,13 @@ public class ScoreScript : MonoBehaviour
 {
     public TextMeshProUGUI scoreText;
     int score = 0;
-    public int totalScore = 0;
-
 
     private void Start()
     {
+        if (SceneManager.loadedSceneCount % 5 == 0)
+        {
+            CurrentScore.totalScore = 0;
+        }
         score = CurrentScore.totalScore;
         scoreText.text = score.ToString();
     }
