@@ -4,6 +4,11 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 
+
+/*
+ * Make a TIMER & COUNTDOWN in 5 Mins | Unity Tutorial for Beginners. Directed by Rehope Games, 2023. YouTube, https://www.youtube.com/watch?v=POq1i8FyRyQ. Accessed 27 Jan. 2025.
+ * I used this video to help me make a count down timer in my MazeGame.
+ */
 public class CountdownTimer : MonoBehaviour
 {
     //Initializing variables

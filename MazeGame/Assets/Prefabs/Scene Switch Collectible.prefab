@@ -189,7 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9c0c13184ba6e343a57bfd5a1d60af5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Win_Scene
+  sceneName: 
 --- !u!114 &-7371967151659789862
 MonoBehaviour:
   m_ObjectHideFlags: 0
