@@ -9,6 +9,7 @@ public class DestroyWall : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        //Destroys the object that the player touches (Destructible walls in this case)
         Debug.Log("OnCollisionEnter2d");
         Destroy(DestroiedObject);
     }
