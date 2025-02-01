@@ -23146,6 +23146,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8487942974546258981, guid: 5f37ad655ccbf324d95ecc3aaffb6446, type: 3}
+      propertyPath: orthographic size
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 9125044185660091438, guid: 5f37ad655ccbf324d95ecc3aaffb6446, type: 3}
       propertyPath: speed
       value: 7

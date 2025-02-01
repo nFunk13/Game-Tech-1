@@ -5,8 +5,8 @@ using UnityEngine;
 public class KeyboardMovement : MonoBehaviour
 {
     //initializing variables
-    [SerializeField] float xMove = 0f;
-    [SerializeField] float yMove = 0f;
+    [SerializeField] float xMove = 5f;
+    [SerializeField] float yMove = 5f;
     Rigidbody2D rb;
     public float speed = 20f;
 
