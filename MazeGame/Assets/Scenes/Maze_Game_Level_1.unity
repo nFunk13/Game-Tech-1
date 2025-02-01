@@ -29930,6 +29930,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2756531775277221916, guid: 5f37ad655ccbf324d95ecc3aaffb6446, type: 3}
+      propertyPath: m_LinearDrag
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5469923156912368281, guid: 5f37ad655ccbf324d95ecc3aaffb6446, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.91
@@ -30200,7 +30204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9125044185660091438, guid: 5f37ad655ccbf324d95ecc3aaffb6446, type: 3}
       propertyPath: speed
-      value: 10
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 9125044185660091438, guid: 5f37ad655ccbf324d95ecc3aaffb6446, type: 3}
       propertyPath: xMove
