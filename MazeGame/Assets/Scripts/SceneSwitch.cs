@@ -13,6 +13,10 @@ public class SceneSwitch : MonoBehaviour
     {
         // runs the CheckStart function 
         CheckStart();
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
     }
 
     void CheckStart()
