@@ -5,10 +5,10 @@ using UnityEngine;
 public class KeyboardMovement : MonoBehaviour
 {
     //initializing variables
-    float xMove = 0f;
-    float yMove = 0f;
+    [SerializeField] float xMove = 0f;
+    [SerializeField] float yMove = 0f;
     Rigidbody2D rb;
-    public float speed = 10f;
+    public float speed = 20f;
 
     // Start is called before the first frame update
     void Start()
