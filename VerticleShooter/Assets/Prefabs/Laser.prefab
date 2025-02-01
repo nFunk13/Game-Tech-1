@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6348124366201970379}
   - component: {fileID: 7739625154645443040}
   - component: {fileID: 8454275683868346518}
+  - component: {fileID: 2634901820521771993}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -27,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6623872372343783650}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -0.0019444525, y: 1.5303333, z: 0}
-  m_LocalScale: {x: 1.4415998, y: 0.10019533, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.1427, y: 1.7931, z: 0}
+  m_LocalScale: {x: 0.056894686, y: 2.0725763, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6348124366201970379
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -162,3 +163,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &2634901820521771993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6623872372343783650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90d51621dfbf8b948a7beffab2644252, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 500
+  laserLife: 400
+  lifecount: 0
