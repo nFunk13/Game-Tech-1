@@ -49,12 +49,12 @@ public class PlayerMovement : MonoBehaviour
 
         if (transform.position.x < boundsLeft)
         {
-            maxPosX = new Vector2(transform.position.y, boundsLeft);
+            maxPosX = new Vector2(boundsLeft, transform.position.y);
             transform.position = maxPosX;
         }
         else if (transform.position.x > boundsRight)
         {
-            maxPosX = new Vector2(transform.position.y, boundsRight);
+            maxPosX = new Vector2(boundsRight, transform.position.y);
             transform.position = maxPosX;
         }
 
@@ -66,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (transform.position.y > boundsUp)
         {
-            maxPosY = new Vector2(transform.position.x, boundsDown);
+            maxPosY = new Vector2(transform.position.x, boundsUp);
             transform.position = maxPosY;
         }
     }
