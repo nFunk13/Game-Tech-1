@@ -6,7 +6,7 @@ public class RotatePlayer : MonoBehaviour
 {
 
     float rot = 0f;
-    float rotSpeed = 3f;
+    float rotSpeed = 1f;
    
     // Update is called once per frame
     void Update()
