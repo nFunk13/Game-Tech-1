@@ -14,14 +14,6 @@ public class FireLaser : MonoBehaviour
         laserSpawn = transform.Find("LaserSpawn");
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (GameObject.FindGameObjectWithTag("Enemy"))
-        {
-            Destroy(gameObject);
-        }
-    }
-
     // Update is called once per frame
     void Update()
     {

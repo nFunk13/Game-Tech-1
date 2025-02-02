@@ -191,3 +191,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionPrefab: {fileID: 4497493874272884347, guid: d549445a87cc7a24f8eb1500f0bd0d16, type: 3}
+  LaserPrefab: {fileID: 6623872372343783650, guid: ff88e9a22021a6941abc14dd1faaffe4, type: 3}
