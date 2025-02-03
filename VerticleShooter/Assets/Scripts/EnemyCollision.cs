@@ -16,7 +16,10 @@ public class EnemyCollision : MonoBehaviour
     {
         Instantiate(explosionPrefab, transform.position, transform.rotation);
         Destroy(gameObject);
-        Destroy(collision.gameObject);
+        if (collision.gameObject.tag == "Projectile")
+        {
+            Destroy(collision.gameObject);
+        }
 
     }
 }
