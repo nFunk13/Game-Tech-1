@@ -332,8 +332,8 @@ RectTransform:
   m_Children:
   - {fileID: 3512438355405354569}
   - {fileID: 1279112403}
-  - {fileID: 655065208}
   - {fileID: 1337220124}
+  - {fileID: 655065208}
   m_Father: {fileID: 828499943}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -669,7 +669,7 @@ PrefabInstance:
       objectReference: {fileID: 7482667652216324306, guid: 6cb508047202aa14f833b27277077784, type: 3}
     - target: {fileID: 6090143433888645563, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_Name
-      value: SecondHeart
+      value: FirstHeart
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_Pivot.x
@@ -745,7 +745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -160
+      value: -81.6
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1456,7 +1456,7 @@ PrefabInstance:
       objectReference: {fileID: 7482667652216324306, guid: 6cb508047202aa14f833b27277077784, type: 3}
     - target: {fileID: 6090143433888645563, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_Name
-      value: FirstHeart
+      value: SecondHeart
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_Pivot.x
@@ -1532,11 +1532,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -74
+      value: -166.6
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 53
+      value: 53.9
       objectReference: {fileID: 0}
     - target: {fileID: 7919371601722830721, guid: 8db91f1470a02244e80155aee01a474b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

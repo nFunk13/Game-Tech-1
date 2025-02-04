@@ -14,16 +14,4 @@ public class Ship : MonoBehaviour
         Instantiate(explosionPrefab, transform.position, transform.rotation);
         GameManager.singleton.UpdateHealth(damage);
     }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
