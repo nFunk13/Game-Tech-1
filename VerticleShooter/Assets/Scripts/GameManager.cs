@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private HealthBarUI healthBar;
 
+    [SerializeField] private GameObject playerCharacter;
+
     private void Awake()
     {
         singleton = this; //initialize the singleton with this object
@@ -82,6 +84,9 @@ public class GameManager : MonoBehaviour
 
     void onCollisionEnter2D(Collision2D collision)
     {
-
+        if (collision.playerCharacter.tag == "Ship")
+        {
+            SetHealth(-1f);
+        }
     }
 }
