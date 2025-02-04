@@ -23,5 +23,4 @@ public class HealthBarUI : MonoBehaviour
 
         healthBar.sizeDelta = new Vector2(newWidth, Height);
     }
-
 }
