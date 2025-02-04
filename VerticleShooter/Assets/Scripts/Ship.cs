@@ -4,16 +4,9 @@ using UnityEngine;
 
 public class Ship : MonoBehaviour
 {
-    [SerializeField]
-    private HealthBarUI healthBar;
     public GameObject explosionPrefab;
 
     int damage = 1;
-
-    void Start()
-    {
-        healthBar.setMaxHealth(MaxHealth());
-    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
