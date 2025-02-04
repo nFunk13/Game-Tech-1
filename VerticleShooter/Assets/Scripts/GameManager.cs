@@ -8,12 +8,6 @@ public class GameManager : MonoBehaviour
     public GameObject[] EnemyArray; // creates an array of enemy prefabs
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
 
-    public float Health, MaxHealth;
-
-    [SerializeField] private HealthBarUI healthBar;
-
-    [SerializeField] private GameObject playerCharacter;
-
     private void Awake()
     {
         singleton = this; //initialize the singleton with this object
@@ -24,19 +18,6 @@ public class GameManager : MonoBehaviour
     {
         EnemyArray = GameObject.FindGameObjectsWithTag("Enemy"); // loads EnemyArray with any objects tagged as "Enemy"
         InitEnemies();
-        healthBar.SetMaxHealth(MaxHealth);
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown("g"))
-        {
-            SetHealth(-1f);
-        }
-        if (Input.GetKeyDown("h"))
-        {
-            SetHealth(1f);
-        }
     }
 
     void InitEnemies()
@@ -72,21 +53,6 @@ public class GameManager : MonoBehaviour
         {
             EnemyArray[i].GetComponent<Enemy>().Respawn();
             activeEnemyList.Add(EnemyArray[i]);
-        }
-    }
-
-    public void SetHealth(float healthChange)
-    {
-        Health += healthChange;
-        Health = Mathf.Clamp(Health, 0, MaxHealth);
-        healthBar.SetHealth(Health);
-    }
-
-    void onCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.playerCharacter.tag == "Ship")
-        {
-            SetHealth(-1f);
         }
     }
 }
