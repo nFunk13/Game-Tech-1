@@ -6,6 +6,9 @@ public class Enemy : MonoBehaviour
 {
     float respawnX;
     float respawnY = 6;
+    public int EnemyHealth = 1;
+    public int EnemyDamage = 1;
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -20,16 +23,10 @@ public class Enemy : MonoBehaviour
         GetComponent<Rigidbody2D>().velocity = Vector2.zero;
     }
 
-    private void OnMouseDown()
+    private void OnCollisionEnter2D()
     {
         Debug.Log("Down");
         gameObject.SetActive(false);
         GameManager.singleton.UnlistEnemy(gameObject);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

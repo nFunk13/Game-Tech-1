@@ -24,10 +24,10 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (activeEnemyList.Count == 0)
+        /*if (activeEnemyList.Count == 0)
         {
             SceneManager.LoadScene(nextScene);
-        }
+        }*/
     }
 
     void InitEnemies()

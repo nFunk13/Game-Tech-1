@@ -16,7 +16,7 @@ public class Ship : MonoBehaviour
         Instantiate(explosionPrefab, transform.position, transform.rotation);
         if (collision.gameObject.tag == "Enemy")
         {
-            SetHealth(-1f);
+            SetHealth(gameObject.GetComponent<Enemy>().);
         }
     }
 

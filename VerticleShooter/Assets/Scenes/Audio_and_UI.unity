@@ -1391,6 +1391,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyArray: []
   activeEnemyList: []
+  nextScene: 
 --- !u!4 &2128886971
 Transform:
   m_ObjectHideFlags: 0

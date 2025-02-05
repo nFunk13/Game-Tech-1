@@ -11,16 +11,15 @@ using UnityEngine;
 public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
-    public int destroiedEnemies = 0;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Instantiate(explosionPrefab, transform.position, transform.rotation);
+        gameObject.SetActive(false);
         Destroy(gameObject);
         if (collision.gameObject.tag == "Laser")
         {
             Destroy(collision.gameObject);
         }
-        destroiedEnemies++;
     }
 }
