@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager singleton; //Declares an instance of GameManager, allowing GameManager to always exist
     public GameObject[] EnemyArray; // creates an array of enemy prefabs
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
+    public string nextScene;
 
     private void Awake()
     {
@@ -18,6 +20,14 @@ public class GameManager : MonoBehaviour
     {
         EnemyArray = GameObject.FindGameObjectsWithTag("Enemy"); // loads EnemyArray with any objects tagged as "Enemy"
         InitEnemies();
+    }
+
+    private void Update()
+    {
+        if (activeEnemyList.Count == 0)
+        {
+            SceneManager.LoadScene(nextScene);
+        }
     }
 
     void InitEnemies()

@@ -11,6 +11,7 @@ using UnityEngine;
 public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
+    public int destroiedEnemies = 0;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -20,5 +21,6 @@ public class EnemyCollision : MonoBehaviour
         {
             Destroy(collision.gameObject);
         }
+        destroiedEnemies++;
     }
 }
