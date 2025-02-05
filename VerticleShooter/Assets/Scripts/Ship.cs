@@ -9,14 +9,19 @@ public class Ship : MonoBehaviour
 
     public float Health, MaxHealth;
 
+    public Enemy enemy;
+    public int enemyDamage;
+
     [SerializeField] private HealthBarUI healthBar;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        enemy = FindObjectOfType<Enemy>();
+        enemyDamage = Enemy.DamageDelt;
         Instantiate(explosionPrefab, transform.position, transform.rotation);
         if (collision.gameObject.tag == "Enemy")
         {
-            SetHealth(gameObject.GetComponent<Enemy>().);
+            SetHealth(-enemyDamage);
         }
     }
 

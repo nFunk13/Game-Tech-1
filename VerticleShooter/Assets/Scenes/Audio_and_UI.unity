@@ -1196,6 +1196,7 @@ MonoBehaviour:
   explosionPrefab: {fileID: 4497493874272884347, guid: d549445a87cc7a24f8eb1500f0bd0d16, type: 3}
   Health: 4
   MaxHealth: 4
+  enemyDamage: 2
   healthBar: {fileID: 1662535877}
 --- !u!1 &1443366577
 GameObject:
