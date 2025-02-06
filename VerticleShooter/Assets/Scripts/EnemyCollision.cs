@@ -18,7 +18,7 @@ public class EnemyCollision : MonoBehaviour
         gameObject.SetActive(false);
 
         //NOTE: If you need enemies to be destroyed, another solution must be found :( :( :( :(
-        //Destroy(gameObject);
+        //Destroy(gameObject); //Destroys Enemy
         
         if (collision.gameObject.tag == "Laser")
         {

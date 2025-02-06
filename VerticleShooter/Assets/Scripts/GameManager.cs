@@ -54,7 +54,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (activeEnemyList.Count == 0)
+        if (activeEnemyList.Count == 1)
         {
             Debug.Log("Enemies Equals Zero");
             changeEnemyStats();
