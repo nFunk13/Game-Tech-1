@@ -25,7 +25,7 @@ public class Enemy : MonoBehaviour
 
     private void OnCollisionEnter2D()
     {
-        Debug.Log("Down");
+        //Debug.Log("Down");
         gameObject.SetActive(false);
         GameManager.singleton.UnlistEnemy(gameObject);
     }

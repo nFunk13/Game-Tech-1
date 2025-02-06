@@ -8,6 +8,10 @@ public class GameManager : MonoBehaviour
     public static GameManager singleton; //Declares an instance of GameManager, allowing GameManager to always exist
     public GameObject[] EnemyArray; // creates an array of enemy prefabs
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
+
+    public Enemy enemy;
+    public int enemyDamage = 1;
+    
     public string nextScene;
 
     private void Awake()
@@ -52,6 +56,8 @@ public class GameManager : MonoBehaviour
 
         if (activeEnemyList.Count == 0)
         {
+            Debug.Log("Enemies Equals Zero");
+            changeEnemyStats();
             StartCoroutine(ResetAllEnemies());
         }
     }
@@ -63,6 +69,16 @@ public class GameManager : MonoBehaviour
         {
             EnemyArray[i].GetComponent<Enemy>().Respawn();
             activeEnemyList.Add(EnemyArray[i]);
+        }
+    }
+
+    void changeEnemyStats()
+    {
+        if (activeEnemyList.Count == 0)
+        {
+            Debug.Log("Enemy Stats Changed");
+            enemyDamage++;
+            Enemy.DamageDelt = enemyDamage;
         }
     }
 }
