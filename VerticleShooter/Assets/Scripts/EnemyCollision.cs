@@ -16,7 +16,10 @@ public class EnemyCollision : MonoBehaviour
     {
         Instantiate(explosionPrefab, transform.position, transform.rotation);
         gameObject.SetActive(false);
-        Destroy(gameObject);
+
+        //NOTE: If you need enemies to be destroyed, another solution must be found :( :( :( :(
+        //Destroy(gameObject);
+        
         if (collision.gameObject.tag == "Laser")
         {
             Destroy(collision.gameObject);
