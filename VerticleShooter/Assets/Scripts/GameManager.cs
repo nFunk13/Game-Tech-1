@@ -8,9 +8,12 @@ public class GameManager : MonoBehaviour
     public static GameManager singleton; //Declares an instance of GameManager, allowing GameManager to always exist
     public GameObject[] EnemyArray; // creates an array of enemy prefabs
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
-
+    [SerializeField] GameObject enemyPrefab;
     public Enemy enemy;
     public int enemyDamage = 1;
+    float xRange = 2.2f;
+    float yMinEnemy = 7f;
+    float yRange = 2f;
     
     public string nextScene;
 
@@ -54,7 +57,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (activeEnemyList.Count == 1)
+        if (activeEnemyList.Count <= 0)
         {
             Debug.Log("Enemies Equals Zero");
             changeEnemyStats();
@@ -62,14 +65,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    IEnumerator ResetAllEnemies()
+    public void RespawnEnemies(int arrayLocation)
+    {
+        float xPosition = Random.Range(0 - xRange, 0 + xRange);
+        float yPosition = Random.Range(yMinEnemy - yRange, yMinEnemy + yRange);
+        Vector2 newPosition = new Vector2(xPosition, yPosition);
+        GameObject enemy = Instantiate(enemyPrefab, newPosition, Quaternion.identity) as GameObject;
+        EnemyArray[arrayLocation] = enemy;
+    }
+
+    public IEnumerator ResetAllEnemies()
     {
         yield return new WaitForSeconds(2);
         for (int i = 0; i < EnemyArray.Length; i++)
         {
-            EnemyArray[i].GetComponent<Enemy>().Respawn();
-            activeEnemyList.Add(EnemyArray[i]);
+            RespawnEnemies(i);
         }
+        InitEnemies();
     }
 
     void changeEnemyStats()

@@ -12,16 +12,46 @@ public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
 
+    GameManager gameManager;
+
+    private void Update()
+    {
+        
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Instantiate(explosionPrefab, transform.position, transform.rotation);
-        gameObject.SetActive(false);
+        float xRange = 2.2f;
+        float yMinEnemy = 7f;
+        float yRange = 2f;
+
+        
+        //gameObject.SetActive(false);
 
         //NOTE: If you need enemies to be destroyed, another solution must be found :( :( :( :(
-        //Destroy(gameObject); //Destroys Enemy
-        
+        //Destroys Enemy
+
+        if (collision.gameObject.tag == "Enemy")
+        {
+            Debug.Log("Collision Occured");
+            float xPosition = Random.Range(0 - xRange, 0 + xRange);
+            float yPosition = Random.Range(yMinEnemy - yRange, yMinEnemy + yRange);
+            Vector2 newPosition = new Vector2(xPosition, yPosition);
+            gameObject.transform.position = newPosition;
+        }
+
+        if (collision.gameObject.tag == "Ship")
+        {
+            Instantiate(explosionPrefab, transform.position, transform.rotation);
+            GameManager.singleton.UnlistEnemy(gameObject);
+            Destroy(gameObject);
+        }
+
         if (collision.gameObject.tag == "Laser")
         {
+            Instantiate(explosionPrefab, transform.position, transform.rotation);
+            GameManager.singleton.UnlistEnemy(gameObject);
+            Destroy(gameObject);
             Destroy(collision.gameObject);
         }
     }

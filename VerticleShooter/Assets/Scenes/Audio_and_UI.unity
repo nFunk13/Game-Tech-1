@@ -384,6 +384,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_Name
       value: Enemy (2)
@@ -427,6 +431,10 @@ PrefabInstance:
     - target: {fileID: 3166928893150571678, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 5772095162127723497, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1392,7 +1400,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyArray: []
   activeEnemyList: []
-  enemy: {fileID: 0}
+  enemyPrefab: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+  enemy: {fileID: 5772095162127723497, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
   enemyDamage: 0
   nextScene: 
 --- !u!4 &2128886971
