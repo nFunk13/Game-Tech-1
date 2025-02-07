@@ -22,13 +22,4 @@ public class Enemy : MonoBehaviour
         transform.position = newPos;
         GetComponent<Rigidbody2D>().velocity = Vector2.zero;
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        //Debug.Log("Down");
-        if (collision.gameObject.tag == "Laser")
-        {
-            
-        }
-    }
 }

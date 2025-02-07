@@ -1,7 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+/* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
+ * I used the Unity Documentation to help create a random number
+ */
 
 public class GameManager : MonoBehaviour
 {
@@ -14,7 +19,7 @@ public class GameManager : MonoBehaviour
     float xRange = 2.2f;
     float yMinEnemy = 7f;
     float yRange = 2f;
-    
+
     public string nextScene;
 
     private void Awake()
@@ -60,7 +65,6 @@ public class GameManager : MonoBehaviour
         if (activeEnemyList.Count <= 0)
         {
             Debug.Log("Enemies Equals Zero");
-            //changeEnemyStats();
             StartCoroutine(ResetAllEnemies());
         }
     }
@@ -76,26 +80,37 @@ public class GameManager : MonoBehaviour
 
     public IEnumerator ResetAllEnemies()
     {
+        int number = RandomNumber();
+
         yield return new WaitForSeconds(2);
         for (int i = 0; i < EnemyArray.Length; i++)
         {
             RespawnEnemies(i);
         }
-        if (activeEnemyList.Count == 0)
+        if (number % 2 == 0)
         {
-            RespawnEnemies(1);
-            activeEnemyList.Add(EnemyArray[1]);
-            EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
-            
+            // Increasing the damage enemies do
             Debug.Log("Enemy Stats Changed");
             enemyDamage++;
             Enemy.DamageDelt = enemyDamage;
         }
+        else if (number % 2 == 1)
+        {
+            //Increasing the number of enemies in the scene
+            Debug.Log("Enemy Increases by 1");
+            RespawnEnemies(1);
+            activeEnemyList.Add(EnemyArray[1]);
+            EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
         InitEnemies();
-    }
+        }
 
-    void changeEnemyStats()
-    {
-
+        /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
+         * Here is where I used the Unity Documentation to create a random number
+         */
+        int RandomNumber()
+        {
+            int randomNumber = Random.Range(0, 1);
+            return randomNumber;
+        }
     }
 }
