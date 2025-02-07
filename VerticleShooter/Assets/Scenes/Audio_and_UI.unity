@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 243622341}
   - component: {fileID: 243622340}
   m_Layer: 0
-  m_Name: EnemyTriggerArea
+  m_Name: Enemy_Trigger_Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -673,7 +673,7 @@ GameObject:
   - component: {fileID: 828499941}
   - component: {fileID: 828499940}
   m_Layer: 5
-  m_Name: HealthCanvas
+  m_Name: Health_Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1015,8 +1015,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   xMove: 10
   yMove: 10
-  xSpeed: 10
-  ySpeed: 10
+  xSpeed: 5
+  ySpeed: 5
   boundsLeft: -2.1
   boundsRight: 2.3
   boundsUp: 4.3
@@ -1218,7 +1218,7 @@ GameObject:
   - component: {fileID: 1443366579}
   - component: {fileID: 1443366578}
   m_Layer: 0
-  m_Name: EventSystem
+  m_Name: Event_System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1380,7 +1380,7 @@ GameObject:
   - component: {fileID: 2128886970}
   - component: {fileID: 2128886972}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: Game_Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

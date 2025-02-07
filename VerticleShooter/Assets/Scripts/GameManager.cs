@@ -60,7 +60,7 @@ public class GameManager : MonoBehaviour
         if (activeEnemyList.Count <= 0)
         {
             Debug.Log("Enemies Equals Zero");
-            changeEnemyStats();
+            //changeEnemyStats();
             StartCoroutine(ResetAllEnemies());
         }
     }
@@ -86,17 +86,16 @@ public class GameManager : MonoBehaviour
             RespawnEnemies(1);
             activeEnemyList.Add(EnemyArray[1]);
             EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
+            
+            Debug.Log("Enemy Stats Changed");
+            enemyDamage++;
+            Enemy.DamageDelt = enemyDamage;
         }
         InitEnemies();
     }
 
     void changeEnemyStats()
     {
-        if (activeEnemyList.Count == 0)
-        {
-            Debug.Log("Enemy Stats Changed");
-            enemyDamage++;
-            Enemy.DamageDelt = enemyDamage;
-        }
+
     }
 }
