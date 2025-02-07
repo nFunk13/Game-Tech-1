@@ -81,6 +81,12 @@ public class GameManager : MonoBehaviour
         {
             RespawnEnemies(i);
         }
+        if (activeEnemyList.Count == 0)
+        {
+            RespawnEnemies(1);
+            activeEnemyList.Add(EnemyArray[1]);
+            EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
+        }
         InitEnemies();
     }
 
