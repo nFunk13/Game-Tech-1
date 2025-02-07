@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
     [SerializeField] GameObject enemyPrefab;
     public Enemy enemy;
-    public int enemyDamage = 1;
+    public static int enemyDamage = 1;
     float xRange = 2.2f;
     float yMinEnemy = 7f;
     float yRange = 2f;
@@ -92,7 +92,6 @@ public class GameManager : MonoBehaviour
             // Increasing the damage enemies do
             Debug.Log("Enemy Stats Changed");
             enemyDamage++;
-            Enemy.DamageDelt = enemyDamage;
         }
         else if (number % 2 == 1)
         {
@@ -101,16 +100,16 @@ public class GameManager : MonoBehaviour
             RespawnEnemies(1);
             activeEnemyList.Add(EnemyArray[1]);
             EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
+        }
         InitEnemies();
-        }
+    }
 
-        /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
-         * Here is where I used the Unity Documentation to create a random number
-         */
-        int RandomNumber()
-        {
-            int randomNumber = Random.Range(0, 1);
-            return randomNumber;
-        }
+    /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
+     * Here is where I used the Unity Documentation to create a random number
+     */
+    int RandomNumber()
+    {
+        int randomNumber = Random.Range(0, 2);
+        return randomNumber;
     }
 }

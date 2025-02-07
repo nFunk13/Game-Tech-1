@@ -15,7 +15,7 @@ public class Ship : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        enemyDamage = Enemy.DamageDelt;
+        enemyDamage = GameManager.enemyDamage;
         Instantiate(explosionPrefab, transform.position, transform.rotation);
         if (collision.gameObject.tag == "Enemy")
         {

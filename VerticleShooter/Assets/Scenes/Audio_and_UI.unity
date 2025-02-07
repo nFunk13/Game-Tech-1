@@ -1402,7 +1402,7 @@ MonoBehaviour:
   activeEnemyList: []
   enemyPrefab: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
   enemy: {fileID: 5772095162127723497, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
-  enemyDamage: 0
+  enemyDamage: 1
   nextScene: 
 --- !u!4 &2128886971
 Transform:
