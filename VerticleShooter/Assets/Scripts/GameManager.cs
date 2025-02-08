@@ -20,7 +20,9 @@ public class GameManager : MonoBehaviour
     float yMinEnemy = 7f; // The minimum y value the enemies can spawn
     float yRange = 2f; // how much the y value can change
 
-    public static int playerDamage = 1;
+    public static EnemyCollision enemyCollision;
+
+    public static int playerDamage = 1; // The damage the player does to the enemy
 
     public string nextScene;
 
@@ -74,11 +76,11 @@ public class GameManager : MonoBehaviour
     // Got help fro Jordan, a game design tutor, to respawn the enemies through instantiating
     public void RespawnEnemies(int arrayLocation)
     {
-        float xPosition = Random.Range(0 - xRange, 0 + xRange);
-        float yPosition = Random.Range(yMinEnemy - yRange, yMinEnemy + yRange);
-        Vector2 newPosition = new Vector2(xPosition, yPosition);
-        GameObject enemy = Instantiate(enemyPrefab, newPosition, Quaternion.identity) as GameObject;
-        EnemyArray[arrayLocation] = enemy;
+        float xPosition = Random.Range(0 - xRange, 0 + xRange); // Creates a random x value in range
+        float yPosition = Random.Range(yMinEnemy - yRange, yMinEnemy + yRange); // Creates a random y value in range
+        Vector2 newPosition = new Vector2(xPosition, yPosition); // places the enemy using the random x and y values
+        GameObject enemy = Instantiate(enemyPrefab, newPosition, Quaternion.identity) as GameObject; // Instantiates the enemy using the prefab in the random location
+        EnemyArray[arrayLocation] = enemy; // adds the enemy to the array
     }
 
     public IEnumerator ResetAllEnemies()
@@ -90,19 +92,24 @@ public class GameManager : MonoBehaviour
         {
             RespawnEnemies(i);
         }
-        if (number % 2 == 0)
+        if (number % 3 == 0)
         {
             // Increasing the damage enemies do
             Debug.Log("Enemy Stats Changed");
             enemyDamage++;
         }
-        else if (number % 2 == 1)
+        else if (number % 3 == 1)
         {
             //Increasing the number of enemies in the scene
             Debug.Log("Enemy Increases by 1");
             RespawnEnemies(1);
             activeEnemyList.Add(EnemyArray[1]);
             EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
+        }
+        else if (number % 3 == 2)
+        {
+            Debug.Log("Enemy Health Increases by 1");
+            //EnemyCollision.enemyHealth += 1;
         }
         InitEnemies();
     }
@@ -112,7 +119,7 @@ public class GameManager : MonoBehaviour
      */
     int RandomNumber()
     {
-        int randomNumber = Random.Range(0, 2);
-        return randomNumber;
+        int randomNumber = Random.Range(1, 3); // Creates a random number between 1 and three
+        return randomNumber; // returns the random number
     }
 }

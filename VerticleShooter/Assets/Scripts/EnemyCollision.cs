@@ -12,7 +12,7 @@ public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
 
-    public int enemyHealth = 2;
+    public int enemyHealth = 1;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {

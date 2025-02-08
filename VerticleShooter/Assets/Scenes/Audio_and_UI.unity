@@ -161,6 +161,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+      propertyPath: enemyHealth
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_Name
       value: Enemy (3)
@@ -386,6 +390,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+      propertyPath: enemyHealth
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
@@ -770,6 +778,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+      propertyPath: enemyHealth
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_Name
       value: Enemy (1)
@@ -1401,8 +1413,6 @@ MonoBehaviour:
   EnemyArray: []
   activeEnemyList: []
   enemyPrefab: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
-  enemy: {fileID: 5772095162127723497, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
-  enemyDamage: 1
   nextScene: 
 --- !u!4 &2128886971
 Transform:
@@ -1444,6 +1454,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
+      propertyPath: enemyHealth
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_Name
       value: Enemy
