@@ -12,12 +12,7 @@ public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
 
-    GameManager gameManager;
-
-    private void Update()
-    {
-        
-    }
+    public int enemyHealth = 2;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -26,11 +21,8 @@ public class EnemyCollision : MonoBehaviour
         float yRange = 2f;
 
         
-        //gameObject.SetActive(false);
-
-        //NOTE: If you need enemies to be destroyed, another solution must be found :( :( :( :(
-        //Destroys Enemy
-
+     
+        // Got help from Jordan, a game design tutor for the repositioning
         if (collision.gameObject.tag == "Enemy")
         {
             Debug.Log("Collision Occured");
@@ -47,12 +39,18 @@ public class EnemyCollision : MonoBehaviour
             Destroy(gameObject);
         }
 
+
+        // How to make enemies not bounce upwards?
         if (collision.gameObject.tag == "Laser")
         {
             Instantiate(explosionPrefab, transform.position, transform.rotation);
-            GameManager.singleton.UnlistEnemy(gameObject);
-            Destroy(gameObject);
             Destroy(collision.gameObject);
+            enemyHealth -= GameManager.playerDamage;
+            if (enemyHealth <= 0)
+            {
+                GameManager.singleton.UnlistEnemy(gameObject);
+                Destroy(gameObject);
+            }            
         }
     }
 }

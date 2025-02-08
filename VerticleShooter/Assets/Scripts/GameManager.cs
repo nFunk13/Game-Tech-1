@@ -14,11 +14,13 @@ public class GameManager : MonoBehaviour
     public GameObject[] EnemyArray; // creates an array of enemy prefabs
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
     [SerializeField] GameObject enemyPrefab;
-    public Enemy enemy;
-    public static int enemyDamage = 1;
-    float xRange = 2.2f;
-    float yMinEnemy = 7f;
-    float yRange = 2f;
+
+    public static int enemyDamage = 1; // The start damage for the enemies
+    float xRange = 2.2f; // the range the enemies can spawn on the x axis
+    float yMinEnemy = 7f; // The minimum y value the enemies can spawn
+    float yRange = 2f; // how much the y value can change
+
+    public static int playerDamage = 1;
 
     public string nextScene;
 
@@ -69,6 +71,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Got help fro Jordan, a game design tutor, to respawn the enemies through instantiating
     public void RespawnEnemies(int arrayLocation)
     {
         float xPosition = Random.Range(0 - xRange, 0 + xRange);
