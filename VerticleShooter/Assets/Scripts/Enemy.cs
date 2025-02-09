@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
 {
     float respawnX;
     float respawnY = 6;
-    public static int DamageDelt = 1;
+    public static int DamageDealt = 1;
 
     // Start is called before the first frame update
     void Start()

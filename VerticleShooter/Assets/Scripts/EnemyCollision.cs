@@ -38,19 +38,22 @@ public class EnemyCollision : MonoBehaviour
             GameManager.singleton.UnlistEnemy(gameObject);
             Destroy(gameObject);
         }
+    }
 
-
-        // How to make enemies not bounce upwards?
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        // Changing the laser to be a trigger so that it doesn't bounce when hitting an enemy with multiple heath
         if (collision.gameObject.tag == "Laser")
         {
+            //Instantiating explosion prefab
             Instantiate(explosionPrefab, transform.position, transform.rotation);
-            Destroy(collision.gameObject);
-            enemyHealth -= GameManager.playerDamage;
+            Destroy(collision.gameObject); // Destroying laser prefab clone
+            enemyHealth -= GameManager.playerDamage; // Decreasing enemyHealth
             if (enemyHealth <= 0)
             {
-                GameManager.singleton.UnlistEnemy(gameObject);
-                Destroy(gameObject);
-            }            
+                GameManager.singleton.UnlistEnemy(gameObject); // Remove from array
+                Destroy(gameObject); //Destroy enemy
+            }
         }
     }
 }

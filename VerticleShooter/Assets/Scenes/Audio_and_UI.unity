@@ -780,7 +780,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: enemyHealth
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2337611148330339868, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
       propertyPath: m_Name

@@ -109,7 +109,7 @@ public class GameManager : MonoBehaviour
         else if (number % 3 == 2)
         {
             Debug.Log("Enemy Health Increases by 1");
-            //EnemyCollision.enemyHealth += 1;
+            enemyCollision.enemyHealth = enemyCollision.enemyHealth + 1;
         }
         InitEnemies();
     }
