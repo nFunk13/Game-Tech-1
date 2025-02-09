@@ -29,6 +29,16 @@ public class Ship : MonoBehaviour
         {
             Debug.Log("Heal Capsule Collected");
             SetHealth(healAmount);
+
+            healthBar.Health = health;
+        }
+
+        if (collision.gameObject.tag == "Max_Health_Capsule")
+        {
+            maxHealth += 1;
+            healthBar.MaxHealth = maxHealth;
+            SetHealth(healAmount);
+            healthBar.Health = health;
         }
     }
 
@@ -43,11 +53,5 @@ public class Ship : MonoBehaviour
         health += healthChange;
         health = Mathf.Clamp(health, 0, maxHealth);
         healthBar.SetHealth(health);
-    }
-
-    int RandomSpawnChance()
-    {
-        int randomNumber = Random.Range(1, 10); // Creates a random number between 1 and 3
-        return randomNumber; // returns the random number
     }
 }

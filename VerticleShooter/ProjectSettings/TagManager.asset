@@ -9,6 +9,7 @@ TagManager:
   - Laser
   - Ship
   - Heal_Capsule
+  - Max_Health_Capsule
   layers:
   - Default
   - TransparentFX

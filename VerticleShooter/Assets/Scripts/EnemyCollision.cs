@@ -12,6 +12,7 @@ public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
     public GameObject healthCapsulePrefab;
+    public GameObject maxHealthCapsulePrefab;
 
     public int enemyHealth = 1;
 
@@ -64,18 +65,18 @@ public class EnemyCollision : MonoBehaviour
     {
         int number = RandomNumberCapsule();
 
-        if (number % 4 == 2)
+        if (number % 4 >= 0)
         {
             Debug.Log("Capsule Spawns");
-            if (number % 3 == 0)
+            if (number % 3 == 20)
             {
                 Instantiate(healthCapsulePrefab, transform.position, transform.rotation);
             }
-            else if (number % 3 == 1)
+            else if (number % 3 >= 0)
             {
-                Debug.Log("Max HP Increase");
+                Instantiate(maxHealthCapsulePrefab, transform.position, transform.rotation);
             }
-            else if (number % 3 == 2)
+            else if (number % 3 == 21)
             {
                 Debug.Log("Player Damage Increase");
             }
