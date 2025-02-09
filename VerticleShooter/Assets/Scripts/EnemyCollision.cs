@@ -11,6 +11,7 @@ using UnityEngine;
 public class EnemyCollision : MonoBehaviour
 {
     public GameObject explosionPrefab;
+    public GameObject healthCapsulePrefab;
 
     public int enemyHealth = 1;
 
@@ -20,8 +21,8 @@ public class EnemyCollision : MonoBehaviour
         float yMinEnemy = 7f;
         float yRange = 2f;
 
-        
-     
+
+
         // Got help from Jordan, a game design tutor for the repositioning
         if (collision.gameObject.tag == "Enemy")
         {
@@ -42,6 +43,7 @@ public class EnemyCollision : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        
         // Changing the laser to be a trigger so that it doesn't bounce when hitting an enemy with multiple heath
         if (collision.gameObject.tag == "Laser")
         {
@@ -53,7 +55,36 @@ public class EnemyCollision : MonoBehaviour
             {
                 GameManager.singleton.UnlistEnemy(gameObject); // Remove from array
                 Destroy(gameObject); //Destroy enemy
+                SpawnCapsule();
             }
         }
+    }
+
+    void SpawnCapsule()
+    {
+        int number = RandomNumberCapsule();
+
+        if (number % 4 == 2)
+        {
+            Debug.Log("Capsule Spawns");
+            if (number % 3 == 0)
+            {
+                Instantiate(healthCapsulePrefab, transform.position, transform.rotation);
+            }
+            else if (number % 3 == 1)
+            {
+                Debug.Log("Max HP Increase");
+            }
+            else if (number % 3 == 2)
+            {
+                Debug.Log("Player Damage Increase");
+            }
+        }
+    }
+
+    int RandomNumberCapsule()
+    {
+        int randomNumber = Random.Range(1, 5); // Creates a random number between 1 and 3
+        return randomNumber;
     }
 }

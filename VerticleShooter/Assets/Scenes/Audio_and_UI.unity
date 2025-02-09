@@ -1007,7 +1007,7 @@ GameObject:
   - component: {fileID: 1182717122}
   - component: {fileID: 1182717123}
   m_Layer: 0
-  m_Name: Player
+  m_Name: Ship
   m_TagString: Ship
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1214,8 +1214,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionPrefab: {fileID: 4497493874272884347, guid: d549445a87cc7a24f8eb1500f0bd0d16, type: 3}
-  Health: 16
-  MaxHealth: 16
+  health: 4
+  maxHealth: 4
+  healAmount: 1
   enemyDamage: 1
   healthBar: {fileID: 1662535877}
 --- !u!1 &1443366577

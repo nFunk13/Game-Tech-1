@@ -7,7 +7,7 @@ public class Ship : MonoBehaviour
 {
     public GameObject explosionPrefab;
 
-    public float Health, MaxHealth;
+    public float health, maxHealth, healAmount;
 
     public int enemyDamage;
 
@@ -23,23 +23,31 @@ public class Ship : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        healthBar.SetMaxHealth(MaxHealth);
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown("h"))
+        if (collision.gameObject.tag == "Heal_Capsule")
         {
-            SetHealth(1f);
+            Debug.Log("Heal Capsule Collected");
+            SetHealth(healAmount);
         }
     }
 
+    private void Start()
+    {
+        healthBar.SetMaxHealth(maxHealth);
+    }
+
+
     public void SetHealth(float healthChange)
     {
-        Health += healthChange;
-        Health = Mathf.Clamp(Health, 0, MaxHealth);
-        healthBar.SetHealth(Health);
+        health += healthChange;
+        health = Mathf.Clamp(health, 0, maxHealth);
+        healthBar.SetHealth(health);
+    }
+
+    int RandomSpawnChance()
+    {
+        int randomNumber = Random.Range(1, 10); // Creates a random number between 1 and 3
+        return randomNumber; // returns the random number
     }
 }
