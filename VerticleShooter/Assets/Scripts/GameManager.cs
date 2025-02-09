@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
     float yMinEnemy = 7f; // The minimum y value the enemies can spawn
     float yRange = 2f; // how much the y value can change
 
-    public static EnemyCollision enemyCollision;
+    public EnemyCollision enemyCollision;
 
     public static int playerDamage = 1; // The damage the player does to the enemy
 
@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         EnemyArray = GameObject.FindGameObjectsWithTag("Enemy"); // loads EnemyArray with any objects tagged as "Enemy"
+        enemyCollision.enemyHealth = 1;
         InitEnemies();
     }
 
@@ -86,19 +87,27 @@ public class GameManager : MonoBehaviour
     public IEnumerator ResetAllEnemies()
     {
         int number = RandomNumber();
-
+        Debug.Log(number);
+        
+        if (number % 3 == 0)
+        {
+            Debug.Log("Enemy Health Increases by 1");
+            // Caleb helped the below script to work. I forgot to assign it in Unity Editor
+            enemyCollision.enemyHealth += 1;
+        }
+        else if (number % 3 == 1)
+        {
+            // Increasing the damage enemies do
+            Debug.Log("Enemy Stats Changed");
+            enemyDamage++;
+        }   
+        
         yield return new WaitForSeconds(2);
         for (int i = 0; i < EnemyArray.Length; i++)
         {
             RespawnEnemies(i);
         }
-        if (number % 3 == 0)
-        {
-            // Increasing the damage enemies do
-            Debug.Log("Enemy Stats Changed");
-            enemyDamage++;
-        }
-        else if (number % 3 == 1)
+        if (number % 3 == 2)
         {
             //Increasing the number of enemies in the scene
             Debug.Log("Enemy Increases by 1");
@@ -106,11 +115,7 @@ public class GameManager : MonoBehaviour
             activeEnemyList.Add(EnemyArray[1]);
             EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
         }
-        else if (number % 3 == 2)
-        {
-            Debug.Log("Enemy Health Increases by 1");
-            enemyCollision.enemyHealth = enemyCollision.enemyHealth + 1;
-        }
+
         InitEnemies();
     }
 
@@ -119,7 +124,7 @@ public class GameManager : MonoBehaviour
      */
     int RandomNumber()
     {
-        int randomNumber = Random.Range(1, 3); // Creates a random number between 1 and three
+        int randomNumber = Random.Range(1, 4); // Creates a random number between 1 and 3
         return randomNumber; // returns the random number
     }
 }
