@@ -77,6 +77,9 @@ public class GameManager : MonoBehaviour
     // Got help fro Jordan, a game design tutor, to respawn the enemies through instantiating
     public void RespawnEnemies(int arrayLocation)
     {
+        float leftX = gameObject.transform.position.x - 1;
+        Vector2 newPositiono = new Vector2(leftX, transform.position.y);
+
         float xPosition = Random.Range(0 - xRange, 0 + xRange); // Creates a random x value in range
         float yPosition = Random.Range(yMinEnemy - yRange, yMinEnemy + yRange); // Creates a random y value in range
         Vector2 newPosition = new Vector2(xPosition, yPosition); // places the enemy using the random x and y values

@@ -13,6 +13,7 @@ public class EnemyCollision : MonoBehaviour
     public GameObject explosionPrefab;
     public GameObject healthCapsulePrefab;
     public GameObject maxHealthCapsulePrefab;
+    public GameObject damageCapsulePrefab;
 
     public int enemyHealth = 1;
 
@@ -68,17 +69,17 @@ public class EnemyCollision : MonoBehaviour
         if (number % 4 >= 0)
         {
             Debug.Log("Capsule Spawns");
-            if (number % 3 == 20)
+            if (number % 3 == 50)
             {
                 Instantiate(healthCapsulePrefab, transform.position, transform.rotation);
             }
-            else if (number % 3 >= 0)
+            else if (number % 3 >= 15)
             {
                 Instantiate(maxHealthCapsulePrefab, transform.position, transform.rotation);
             }
-            else if (number % 3 == 21)
+            else if (number % 3 >= 0)
             {
-                Debug.Log("Player Damage Increase");
+                Instantiate(damageCapsulePrefab, transform.position, transform.rotation);
             }
         }
     }

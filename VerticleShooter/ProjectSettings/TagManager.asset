@@ -10,6 +10,7 @@ TagManager:
   - Ship
   - Heal_Capsule
   - Max_Health_Capsule
+  - Damage_Capsule
   layers:
   - Default
   - TransparentFX

@@ -13,6 +13,8 @@ public class Ship : MonoBehaviour
 
     [SerializeField] private HealthBarUI healthBar;
 
+    [SerializeField] private GameManager gameManager;
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         enemyDamage = GameManager.enemyDamage;
@@ -39,6 +41,12 @@ public class Ship : MonoBehaviour
             healthBar.MaxHealth = maxHealth;
             SetHealth(healAmount);
             healthBar.Health = health;
+        }
+
+        if (collision.gameObject.tag == "Damage_Capsule")
+        {
+            GameManager.playerDamage += 1;
+            Debug.Log(GameManager.playerDamage);
         }
     }
 

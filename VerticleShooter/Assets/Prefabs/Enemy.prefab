@@ -193,4 +193,5 @@ MonoBehaviour:
   explosionPrefab: {fileID: 4497493874272884347, guid: d549445a87cc7a24f8eb1500f0bd0d16, type: 3}
   healthCapsulePrefab: {fileID: 3378050406010433110, guid: d62783b2ff0ed6649a091fef062f8dd2, type: 3}
   maxHealthCapsulePrefab: {fileID: 3378050406010433110, guid: 84866f2f8d977994eacd5314a91178c2, type: 3}
+  damageCapsulePrefab: {fileID: 3378050406010433110, guid: f69eb521a2c5f96498d69a60f2d9af2f, type: 3}
   enemyHealth: 1
