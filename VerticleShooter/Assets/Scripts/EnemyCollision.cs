@@ -15,10 +15,10 @@ public class EnemyCollision : MonoBehaviour
     public GameObject healthCapsulePrefab;
     public GameObject maxHealthCapsulePrefab;
     public GameObject damageCapsulePrefab;
-    [SerializeField] GameObject healthCapsuleText;
+    //[SerializeField] GameObject healthCapsuleText;
     
     // Initalizing EnemyDefeated Script
-    public EnemiesDefeated defeatedEnemies;
+    //public EnemiesDefeated defeatedEnemies;
 
     // Initalizing the health of the enemy
     public int enemyHealth = 1;

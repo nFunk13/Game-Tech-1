@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 
 /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
  * I used the Unity Documentation to help create a random number
+ * Tips & Tricks - Adding Game Object Text When Destroyed. Directed by Red Devils Esports, 2023. YouTube, https://www.youtube.com/watch?v=5JfUhEC-MxE. Accessed 11 Feb. 2025
+ * I used this video to learn how to make text appear on screen something is destroyed and delete it after a short period of time
  */
 
 public class GameManager : MonoBehaviour
@@ -19,6 +21,10 @@ public class GameManager : MonoBehaviour
     float xRange = 2.2f; // the range the enemies can spawn on the x axis
     float yMinEnemy = 7f; // The minimum y value the enemies can spawn
     float yRange = 2f; // how much the y value can change
+
+    [SerializeField] GameObject enemyHPIncreaseTextPrefab;
+    [SerializeField] GameObject enemyDamageIncreaseTextPrefab;
+    [SerializeField] GameObject enemyNumberIncreaseTextPrefab;
 
     public EnemyCollision enemyCollision;
 
@@ -49,10 +55,11 @@ public class GameManager : MonoBehaviour
 
     void InitEnemies()
     {
+        //Initalizes the enemies
         activeEnemyList = new List<GameObject>(); // The activeEnemyList needs to exist so that objects within the list can be removed
         for (int i = 0; i < EnemyArray.Length; i++)
         {
-            activeEnemyList.Add(EnemyArray[i]);
+            activeEnemyList.Add(EnemyArray[i]); // Each enemy is added to the activeEnemyList
         }
     }
 
@@ -89,20 +96,30 @@ public class GameManager : MonoBehaviour
 
     public IEnumerator ResetAllEnemies()
     {
+        float xPos = 0.60f;
+        float yPos = 1f;
+        Vector2 position = new Vector2(xPos, yPos);
         int number = RandomNumber();
         Debug.Log(number);
-        
+
+
+        /*
+         * Tips & Tricks - Adding Game Object Text When Destroyed. Directed by Red Devils Esports, 2023. YouTube, https://www.youtube.com/watch?v=5JfUhEC-MxE. Accessed 11 Feb. 2025
+         * I used this video to learn how to make text appear on screen something is destroyed and delete it after a short period of time
+         */
         if (number % 3 == 0)
         {
             Debug.Log("Enemy Health Increases by 1");
+            Instantiate(enemyHPIncreaseTextPrefab, position, Quaternion.identity); // Creates Enemy Health Increase text
             // Caleb helped the below script to work. I forgot to assign it in Unity Editor
-            enemyCollision.enemyHealth += 1;
+            enemyCollision.enemyHealth += 1; // Enemy Health increases by 1
         }
         else if (number % 3 == 1)
         {
             // Increasing the damage enemies do
             Debug.Log("Enemy Stats Changed");
-            enemyDamage++;
+            Instantiate(enemyDamageIncreaseTextPrefab, position, Quaternion.identity); // Creates Enemy Damage Increase text
+            enemyDamage++; // Enemy Damage increases
         }   
         
         yield return new WaitForSeconds(2);
@@ -114,12 +131,12 @@ public class GameManager : MonoBehaviour
         {
             //Increasing the number of enemies in the scene
             Debug.Log("Enemy Increases by 1");
-            RespawnEnemies(1);
-            activeEnemyList.Add(EnemyArray[1]);
-            EnemyArray = GameObject.FindGameObjectsWithTag("Enemy");
+            Instantiate(enemyNumberIncreaseTextPrefab, position, Quaternion.identity); // Creates Enemy number Increase text
+            RespawnEnemies(1); // Spawns another enemy
+            activeEnemyList.Add(EnemyArray[1]); // Adds the enemy to the active enemy array
+            EnemyArray = GameObject.FindGameObjectsWithTag("Enemy"); // all gameobjects with the tag "Enemy" is added to the enemy array
         }
-
-        InitEnemies();
+        InitEnemies(); // Calls the InitEnemies function
     }
 
     /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
