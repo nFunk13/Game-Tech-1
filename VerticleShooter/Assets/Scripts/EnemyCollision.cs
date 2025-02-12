@@ -75,15 +75,15 @@ public class EnemyCollision : MonoBehaviour
             Debug.Log("Capsule Spawns");
             if (number % 3 == 0) // Checks if the remainder of number divided by 3 is equal to 0
             {
-                Instantiate(healthCapsulePrefab, transform.position, transform.rotation); // Creates healthCapsule where enemy is defeated
+                Instantiate(healthCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates healthCapsule where enemy is defeated
             }
             else if (number % 3 == 1) // Checks if the remainder of number divided by 3 is equal to 1
             {
-                Instantiate(maxHealthCapsulePrefab, transform.position, transform.rotation); // Creates maxHealthCapsule where the enemy is defeated
+                Instantiate(maxHealthCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates maxHealthCapsule where the enemy is defeated
             }
             else if (number % 3 == 2) // Checks if the remainder of number divided by 3 is equal to 2
             {
-                Instantiate(damageCapsulePrefab, transform.position, transform.rotation); // Creates damageCapsule where enemy is defeated
+                Instantiate(damageCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates damageCapsule where enemy is defeated
             }
         }
     }
