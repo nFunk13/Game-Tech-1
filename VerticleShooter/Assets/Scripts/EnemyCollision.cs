@@ -66,18 +66,18 @@ public class EnemyCollision : MonoBehaviour
     {
         int number = RandomNumberCapsule();
 
-        if (number % 4 >= 0)
+        if (number % 9 > 4)
         {
             Debug.Log("Capsule Spawns");
-            if (number % 3 == 50)
+            if (number % 3 == 0)
             {
                 Instantiate(healthCapsulePrefab, transform.position, transform.rotation);
             }
-            else if (number % 3 >= 15)
+            else if (number % 3 == 1)
             {
                 Instantiate(maxHealthCapsulePrefab, transform.position, transform.rotation);
             }
-            else if (number % 3 >= 0)
+            else if (number % 3 == 2)
             {
                 Instantiate(damageCapsulePrefab, transform.position, transform.rotation);
             }
@@ -86,7 +86,7 @@ public class EnemyCollision : MonoBehaviour
 
     int RandomNumberCapsule()
     {
-        int randomNumber = Random.Range(1, 5); // Creates a random number between 1 and 3
+        int randomNumber = Random.Range(1, 10); // Creates a random number between 1 and 3
         return randomNumber;
     }
 }
