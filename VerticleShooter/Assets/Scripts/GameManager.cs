@@ -130,4 +130,5 @@ public class GameManager : MonoBehaviour
         int randomNumber = Random.Range(1, 4); // Creates a random number between 1 and 3
         return randomNumber; // returns the random number
     }
+
 }

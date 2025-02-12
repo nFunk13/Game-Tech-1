@@ -7,18 +7,13 @@ using UnityEngine.SocialPlatforms.Impl;
 
 public class EnemiesDefeated : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI enemiesDefeatedText;
-    public static int enemiesDefeated = 0;
+    [SerializeField] TextMeshProUGUI enemiesDefeatedText; // Initalizing TextMeshProUGUI so that the enemies defeated can be counted
 
-    // Start is called before the first frame update
-    void Start()
-    {
-
-    }
+    public static int enemiesDefeated = 0; // Initalizing enemiesDefeated
 
     // Update is called once per frame
     void Update()
     {
-        enemiesDefeatedText.text = enemiesDefeated.ToString();
+        enemiesDefeatedText.text = enemiesDefeated.ToString(); // Turns the enemies defeated integer into a string and displays it in the panel
     }
 }
