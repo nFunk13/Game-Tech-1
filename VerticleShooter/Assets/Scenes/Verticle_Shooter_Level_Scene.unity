@@ -1694,8 +1694,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionPrefab: {fileID: 4497493874272884347, guid: d549445a87cc7a24f8eb1500f0bd0d16, type: 3}
-  health: 10
-  maxHealth: 10
+  health: 4
+  maxHealth: 4
   healAmount: 1
   nextScene: End_Scene
   enemyDamage: 1

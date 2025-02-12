@@ -40,36 +40,55 @@ public class Ship : MonoBehaviour
 
         if (collision.gameObject.tag == "Max_Health_Capsule")
         {
-            maxHealth += 1;
-            healthBar.MaxHealth = maxHealth;
-            SetHealth(healAmount);
-            healthBar.Health = health;
+            maxHealth += 1; //Increases max health
+            healthBar.MaxHealth = maxHealth; //Increases the max health of the UI health bar
+            SetHealth(healAmount); //Heals the player by 1
+            healthBar.Health = health; // increases the health of the UI health bar by 1
         }
 
         if (collision.gameObject.tag == "Damage_Capsule")
         {
-            GameManager.playerDamage += 1;
+            GameManager.playerDamage += 1; //Increases the damage the player does
             Debug.Log(GameManager.playerDamage);
         }
     }
 
     private void Start()
     {
-        healthBar.SetMaxHealth(maxHealth);
+        healthBar.SetMaxHealth(maxHealth); //Sets max health of the bar to equal the max health of the player
+    }
+
+    void Update()
+    {
+        CheckDeath(); //Calls CheckDeath function
     }
 
     public void SetHealth(float healthChange)
     {
-        health += healthChange;
+        health += healthChange; //Health increases by the value of healthChange
         health = Mathf.Clamp(health, 0, maxHealth);
         healthBar.SetHealth(health);
     }
 
+
+    /* Technologies, Unity. Unity - Scripting API: Input.GetKeyDown. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Input.GetKeyDown.html. Accessed 12 Feb. 2025.
+     * I used the Unity manula to remind myself the formatting for getting a keypress down
+     * 
+     * Technologies, Unity. Unity - Scripting API: Application.Quit. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application.Quit.html. Accessed 12 Feb. 2025.
+     * I used the Unity manual to remind myself the formatting for quitting a game
+     */
     void CheckDeath()
     {
+        //Switches to end_Scene if the player reaches zero health
         if (health <= 0)
         {
             SceneManager.LoadScene(nextScene);
+        }
+        //If the player presses the escape key, player quits the game
+        if (Input.GetKey("escape"))
+        {
+            Debug.Log("Quit");
+            Application.Quit();
         }
     }
 }
