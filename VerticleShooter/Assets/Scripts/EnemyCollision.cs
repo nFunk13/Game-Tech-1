@@ -14,6 +14,7 @@ public class EnemyCollision : MonoBehaviour
     public GameObject healthCapsulePrefab;
     public GameObject maxHealthCapsulePrefab;
     public GameObject damageCapsulePrefab;
+    public EnemiesDefeated defeatedEnemies;
 
     public int enemyHealth = 1;
 
@@ -40,6 +41,7 @@ public class EnemyCollision : MonoBehaviour
             Instantiate(explosionPrefab, transform.position, transform.rotation);
             GameManager.singleton.UnlistEnemy(gameObject);
             Destroy(gameObject);
+            EnemiesDefeated.enemiesDefeated++;
         }
     }
 
@@ -57,7 +59,8 @@ public class EnemyCollision : MonoBehaviour
             {
                 GameManager.singleton.UnlistEnemy(gameObject); // Remove from array
                 Destroy(gameObject); //Destroy enemy
-                SpawnCapsule();
+                EnemiesDefeated.enemiesDefeated++; //Increase how many enemies have been defeated by 1
+                SpawnCapsule(); // Activates function to see if a capsule will spawn
             }
         }
     }
