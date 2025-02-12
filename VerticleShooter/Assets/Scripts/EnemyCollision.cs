@@ -74,7 +74,7 @@ public class EnemyCollision : MonoBehaviour
     {
         int number = RandomNumberCapsule(); // Calls RandomNumberCapsule function
 
-        if (number % 9 > 4) // Checks if the remainder of number divided by 9 is greater than 4
+        if (number % 9 > 0) // Checks if the remainder of number divided by 9 is greater than 4
         {
             Debug.Log("Capsule Spawns");
             if (number % 3 == 0) // Checks if the remainder of number divided by 3 is equal to 0

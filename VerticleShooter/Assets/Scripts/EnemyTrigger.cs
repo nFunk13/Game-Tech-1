@@ -10,5 +10,9 @@ public class EnemyTrigger : MonoBehaviour
         {
             collision.gameObject.GetComponent<Enemy>().Respawn();
         }
+        if (collision.gameObject.tag == "Heal_Capsule" || collision.gameObject.tag == "Max_Health_Capsule" || collision.gameObject.tag == "Damage_Capsule")
+        {
+            Destroy(collision.gameObject);
+        }
     }
 }
