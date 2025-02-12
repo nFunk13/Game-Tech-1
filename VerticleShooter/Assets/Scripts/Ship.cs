@@ -2,12 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Ship : MonoBehaviour
 {
     public GameObject explosionPrefab;
 
     public float health, maxHealth, healAmount;
+
+    [SerializeField] string nextScene;
 
     public int enemyDamage;
 
@@ -55,11 +58,18 @@ public class Ship : MonoBehaviour
         healthBar.SetMaxHealth(maxHealth);
     }
 
-
     public void SetHealth(float healthChange)
     {
         health += healthChange;
         health = Mathf.Clamp(health, 0, maxHealth);
         healthBar.SetHealth(health);
+    }
+
+    void CheckDeath()
+    {
+        if (health <= 0)
+        {
+            SceneManager.LoadScene(nextScene);
+        }
     }
 }

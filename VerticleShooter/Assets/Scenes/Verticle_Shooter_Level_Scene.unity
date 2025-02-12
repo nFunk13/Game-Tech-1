@@ -1697,6 +1697,7 @@ MonoBehaviour:
   health: 10
   maxHealth: 10
   healAmount: 1
+  nextScene: End_Scene
   enemyDamage: 1
   healthBar: {fileID: 1662535877}
   gameManager: {fileID: 0}

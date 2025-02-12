@@ -134,6 +134,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Heal_Capsule
       objectReference: {fileID: 0}
+    - target: {fileID: 5407949144066431891, guid: d62783b2ff0ed6649a091fef062f8dd2, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: d62783b2ff0ed6649a091fef062f8dd2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.81
@@ -638,6 +642,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Max_Health_Capsule
       objectReference: {fileID: 0}
+    - target: {fileID: 5407949144066431891, guid: 84866f2f8d977994eacd5314a91178c2, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: 84866f2f8d977994eacd5314a91178c2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.81
@@ -799,6 +807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d56187fed20aa444594f2cd185521e0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  nextScene: Verticle_Shooter_Level_Scene
 --- !u!1 &1690751622
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,6 +953,10 @@ PrefabInstance:
     - target: {fileID: 3378050406010433110, guid: f69eb521a2c5f96498d69a60f2d9af2f, type: 3}
       propertyPath: m_Name
       value: Damage_Capsule
+      objectReference: {fileID: 0}
+    - target: {fileID: 5407949144066431891, guid: f69eb521a2c5f96498d69a60f2d9af2f, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: f69eb521a2c5f96498d69a60f2d9af2f, type: 3}
       propertyPath: m_LocalPosition.x
