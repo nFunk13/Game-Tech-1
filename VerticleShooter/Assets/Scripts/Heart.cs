@@ -16,8 +16,8 @@ public class Heart : MonoBehaviour
 
     public void Start()
     {
-        image = GetComponent<Image>();
-        setSprite();
+        image = GetComponent<Image>(); // Gets the image component of the object
+        setSprite(); // Calls the setSprite function
     }
 
     [ContextMenu("Damage")] // Allow Damage() function to be visible in the inspector
@@ -26,13 +26,13 @@ public class Heart : MonoBehaviour
     {
         if (currentHealth > 0)
         {
-            currentHealth--;
-            setSprite();
+            currentHealth--; // If the current health is greater than zero, the health decreases
+            setSprite(); // setSprite function is called
         }
         if (currentHealth == 0)
         {
-            image.sprite = sprites[currentHealth];
-            image.CrossFadeAlpha(crossFadeToAlpha, crossFadeTime, isIgnoreTime);
+            image.sprite = sprites[currentHealth]; // sets the sprite to what ever value the current health is
+            image.CrossFadeAlpha(crossFadeToAlpha, crossFadeTime, isIgnoreTime); // Fades the destroyed heart away
         }
     }
 
@@ -41,27 +41,27 @@ public class Heart : MonoBehaviour
 
         if (currentHealth > 0)
         {
-            currentHealth -= damage;
-            setSprite();
+            currentHealth -= damage; // Damage is taken away from health
+            setSprite(); // SetSprite called
         }
         if (currentHealth == 0)
         {
-            image.sprite = sprites[currentHealth];
-            image.CrossFadeAlpha(crossFadeToAlpha, crossFadeTime, isIgnoreTime);
+            image.sprite = sprites[currentHealth]; // sets the sprite to what ever value the current health is
+            image.CrossFadeAlpha(crossFadeToAlpha, crossFadeTime, isIgnoreTime); // Fades the destroyed heart away
         }
     }
 
     void setSprite()
     {
-        image.sprite = sprites[currentHealth];
+        image.sprite = sprites[currentHealth]; // sets the sprite to what ever value the current health is
     }
 
     [ContextMenu("Reset Health")]
 
     public void Reset()
     {
-        currentHealth = maxHealth;
-        setSprite();
-        image.CrossFadeAlpha(crossFadeToOpaque, crossFadeTime, isIgnoreTime);
+        currentHealth = maxHealth; // Sets the current health to max health when the game restarts
+        setSprite(); // Calls setSprite function
+        image.CrossFadeAlpha(crossFadeToOpaque, crossFadeTime, isIgnoreTime); // Fades the destroyed heart away
     }
 }

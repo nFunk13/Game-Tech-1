@@ -4,9 +4,8 @@ using UnityEngine;
 
 public class Explosion : MonoBehaviour
 {
-
     public void Remove()
     {
-        Destroy(gameObject);
+        Destroy(gameObject); // Destroys the explosion in the game once the animation concludes
     }
 }

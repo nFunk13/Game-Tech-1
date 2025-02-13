@@ -5,11 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class SceneSwitcher : MonoBehaviour
 {
-    [SerializeField] string nextScene;
+    [SerializeField] string nextScene; // Initalize string for the next scene
     
     void Update()
     {
-        CheckSwitch();
+        CheckSwitch(); // Calls CheckSwitch
     }
 
     void CheckSwitch()
@@ -17,6 +17,10 @@ public class SceneSwitcher : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             SceneManager.LoadScene(nextScene);
+        }
+        if (Input.GetKey(KeyCode.Escape))
+        {
+            Application.Quit();
         }
     }
 }
