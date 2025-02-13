@@ -72,9 +72,6 @@ public class EnemyCollision : MonoBehaviour
 
         if (number % 9 > 5) // Checks if the remainder of number divided by 9 is greater than 4
         {
-            /*“Using a Custom Rotation in ‘Instantiate’ - Questions & Answers.” Unity Discussions, 15 Feb. 2013, https://discussions.unity.com/t/using-a-custom-rotation-in-instantiate/63336. Accessed  12 Feb. 2025
-             * I used this unity forum to learn how to rotate objects that are instantiate
-             */
             Debug.Log("Capsule Spawns");
             if (number % 3 == 0) // Checks if the remainder of number divided by 3 is equal to 0
             {
