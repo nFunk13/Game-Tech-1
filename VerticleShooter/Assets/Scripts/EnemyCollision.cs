@@ -10,12 +10,11 @@ using UnityEngine;
 
 public class EnemyCollision : MonoBehaviour
 {
-    // Initalizing GameObjects
-    public GameObject explosionPrefab;
-    public GameObject healthCapsulePrefab;
-    public GameObject maxHealthCapsulePrefab;
-    public GameObject damageCapsulePrefab;
-    
+    public GameObject explosionPrefab; // Creates a game object for the explosion prefab to be stored in
+    public GameObject healthCapsulePrefab; // Creates a game object for the heath capsule prefab to be stored in
+    public GameObject maxHealthCapsulePrefab; // Creates a game object for the max heath capsule prefab to be stored in
+    public GameObject damageCapsulePrefab; // Creates a game object for the damage capsule prefab to be stored in
+
     // Initalizing the health of the enemy
     public int enemyHealth = 1;
 

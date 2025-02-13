@@ -15,22 +15,20 @@ public class GameManager : MonoBehaviour
     public static GameManager singleton; //Declares an instance of GameManager, allowing GameManager to always exist
     public GameObject[] EnemyArray; // creates an array of enemy prefabs
     public List<GameObject> activeEnemyList; // create a list (built later from the above array) to store enemies
-    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] GameObject enemyPrefab; // creates an object for the enemy prefab
 
     public static int enemyDamage = 1; // The start damage for the enemies
     float xRange = 2.2f; // the range the enemies can spawn on the x axis
     float yMinEnemy = 7f; // The minimum y value the enemies can spawn
     float yRange = 2f; // how much the y value can change
 
-    [SerializeField] GameObject enemyHPIncreaseTextPrefab;
-    [SerializeField] GameObject enemyDamageIncreaseTextPrefab;
-    [SerializeField] GameObject enemyNumberIncreaseTextPrefab;
+    [SerializeField] GameObject enemyHPIncreaseTextPrefab; // Creates a prefab for the enemy health increase
+    [SerializeField] GameObject enemyDamageIncreaseTextPrefab; // Creates a prefab for the enemy damage increase
+    [SerializeField] GameObject enemyNumberIncreaseTextPrefab; // Creates a prefab for the increase in the number of enemies
 
-    public EnemyCollision enemyCollision;
+    public EnemyCollision enemyCollision; // allows for the EnemyCollision script to be accessed
 
     public static int playerDamage = 1; // The damage the player does to the enemy
-
-    public string nextScene;
 
     private void Awake()
     {
@@ -41,16 +39,8 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         EnemyArray = GameObject.FindGameObjectsWithTag("Enemy"); // loads EnemyArray with any objects tagged as "Enemy"
-        enemyCollision.enemyHealth = 1;
-        InitEnemies();
-    }
-
-    private void Update()
-    {
-        /*if (activeEnemyList.Count == 0)
-        {
-            SceneManager.LoadScene(nextScene);
-        }*/
+        enemyCollision.enemyHealth = 1; // sets the enemy health to 1
+        InitEnemies(); // Calls InitEnemies function
     }
 
     void InitEnemies()
@@ -77,16 +67,13 @@ public class GameManager : MonoBehaviour
         if (activeEnemyList.Count <= 0)
         {
             Debug.Log("Enemies Equals Zero");
-            StartCoroutine(ResetAllEnemies());
+            StartCoroutine(ResetAllEnemies()); // Respawns enemies when the active enemy is set to 0, or less than zero
         }
     }
 
     // Got help fro Jordan, a game design tutor, to respawn the enemies through instantiating
     public void RespawnEnemies(int arrayLocation)
     {
-        float leftX = gameObject.transform.position.x - 1;
-        Vector2 newPositiono = new Vector2(leftX, transform.position.y);
-
         float xPosition = Random.Range(0 - xRange, 0 + xRange); // Creates a random x value in range
         float yPosition = Random.Range(yMinEnemy - yRange, yMinEnemy + yRange); // Creates a random y value in range
         Vector2 newPosition = new Vector2(xPosition, yPosition); // places the enemy using the random x and y values
@@ -96,12 +83,10 @@ public class GameManager : MonoBehaviour
 
     public IEnumerator ResetAllEnemies()
     {
-        float xPos = 0.60f;
-        float yPos = 1f;
-        Vector2 position = new Vector2(xPos, yPos);
-        int number = RandomNumber();
-        Debug.Log(number);
-
+        float xPos = 0.60f; // Location for the text on the x axis
+        float yPos = 1f; // Location for the text on the y axis
+        Vector2 position = new Vector2(xPos, yPos); // Passes the x and y positions into a Vector2
+        int number = RandomNumber(); // Calls RandomNumber and stores it in number
 
         /*
          * Tips & Tricks - Adding Game Object Text When Destroyed. Directed by Red Devils Esports, 2023. YouTube, https://www.youtube.com/watch?v=5JfUhEC-MxE. Accessed 11 Feb. 2025
@@ -125,7 +110,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(2);
         for (int i = 0; i < EnemyArray.Length; i++)
         {
-            RespawnEnemies(i);
+            RespawnEnemies(i); // Calls RespawnEnemies function
         }
         if (number % 3 == 2)
         {
@@ -147,5 +132,4 @@ public class GameManager : MonoBehaviour
         int randomNumber = Random.Range(1, 4); // Creates a random number between 1 and 3
         return randomNumber; // returns the random number
     }
-
 }

@@ -8,11 +8,7 @@ public class EnemyTrigger : MonoBehaviour
     {
         if (collision.gameObject.tag == "Enemy")
         {
-            collision.gameObject.GetComponent<Enemy>().Respawn();
-        }
-        if (collision.gameObject.tag == "Heal_Capsule" || collision.gameObject.tag == "Max_Health_Capsule" || collision.gameObject.tag == "Damage_Capsule")
-        {
-            Destroy(collision.gameObject);
+            collision.gameObject.GetComponent<Enemy>().Respawn(); // Respawns enemies when they collide with each other
         }
     }
 }

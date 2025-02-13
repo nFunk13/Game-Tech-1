@@ -13,33 +13,22 @@ using UnityEngine.UIElements;
 public class CapsuleBehavior : MonoBehaviour
 {
 
-    [SerializeField] private GameObject capsuleText;
+    [SerializeField] private GameObject capsuleText; // Creating text for the 
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        float xPos = 2f;
-        float yPos = -2.5f;
-        Vector2 position = new Vector2(xPos, yPos);
+        float xPos = 2f; // Sets the xPos for the text
+        float yPos = -2.5f; // Sets the yPos for the text
+        Vector2 position = new Vector2(xPos, yPos); // The position that the text will spawn in using the two variables
+
         if (collision.gameObject.tag == "Ship")
         {
             // Here is where I implemented the scripting that Red Devils Esports showed off in his video
-            if (gameObject.tag == "Heal_Capsule")
-            {
-
-                Instantiate(capsuleText, position, Quaternion.identity); // Creates heal text
-            }
-            if (gameObject.tag == "Max_Health_Capsule")
-            {
-
-                Instantiate(capsuleText, position, Quaternion.identity); // Creates max health increase text
-            }
             if (gameObject.tag == "Damage_Capsule")
             {
-
                 Instantiate(capsuleText, position, Quaternion.identity);// Creates Damage text
             }
-            Destroy(gameObject);
-
+            Destroy(gameObject); //Destroys the capsule that is triggered
         }
     }
 }

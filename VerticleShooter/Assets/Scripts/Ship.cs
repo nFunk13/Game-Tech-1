@@ -6,25 +6,25 @@ using UnityEngine.SceneManagement;
 
 public class Ship : MonoBehaviour
 {
-    public GameObject explosionPrefab;
+    public GameObject explosionPrefab; // Initalizing the explosion prefab
 
-    public float health, maxHealth, healAmount;
+    public float health, maxHealth, healAmount; // Initalizing the player's health, max health, and how much their health will change
 
-    [SerializeField] string nextScene;
+    [SerializeField] string nextScene; // Initalizing what the next scene will be
 
-    public int enemyDamage;
+    public int enemyDamage; // Initalizing how much damage the enemies will do
 
-    [SerializeField] private HealthBarUI healthBar;
+    [SerializeField] private HealthBarUI healthBar; // Allowing variables in HealthBar script to be modified in this script
 
-    [SerializeField] private GameManager gameManager;
+    [SerializeField] private GameManager gameManager; // Aloowing variables in GameManager script to be modified in this script
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        enemyDamage = GameManager.enemyDamage;
-        Instantiate(explosionPrefab, transform.position, transform.rotation);
+        enemyDamage = GameManager.enemyDamage; // Setting the enemy damage
+        Instantiate(explosionPrefab, transform.position, transform.rotation); // Creating the explosion using the prefab
         if (collision.gameObject.tag == "Enemy")
         {
-            SetHealth(-enemyDamage);
+            SetHealth(-enemyDamage); //Decreasing health when colliding with an enemy
         }
     }
 
@@ -33,9 +33,8 @@ public class Ship : MonoBehaviour
         if (collision.gameObject.tag == "Heal_Capsule")
         {
             Debug.Log("Heal Capsule Collected");
-            SetHealth(healAmount);
-
-            healthBar.Health = health;
+            SetHealth(healAmount); //Increases health when heal capsule is collected
+            healthBar.Health = health; // Changing the health bar
         }
 
         if (collision.gameObject.tag == "Max_Health_Capsule")
@@ -66,8 +65,8 @@ public class Ship : MonoBehaviour
     public void SetHealth(float healthChange)
     {
         health += healthChange; //Health increases by the value of healthChange
-        health = Mathf.Clamp(health, 0, maxHealth);
-        healthBar.SetHealth(health);
+        health = Mathf.Clamp(health, 0, maxHealth); // Sets the range that health can be, 0 to maxHealth
+        healthBar.SetHealth(health); // Increases health by how much healthChanges equals to
     }
 
 
@@ -82,13 +81,13 @@ public class Ship : MonoBehaviour
         //Switches to end_Scene if the player reaches zero health
         if (health <= 0)
         {
-            SceneManager.LoadScene(nextScene);
+            SceneManager.LoadScene(nextScene); // Loads the next scene when the player dies
         }
         //If the player presses the escape key, player quits the game
         if (Input.GetKey("escape"))
         {
             Debug.Log("Quit");
-            Application.Quit();
+            Application.Quit(); // Quits the application when the player hits escape
         }
     }
 }

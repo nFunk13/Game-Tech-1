@@ -9,11 +9,11 @@ using UnityEngine;
 public class SecondsToDestroy : MonoBehaviour
 {
 
-    [SerializeField] private float secondsToDestroy = 2f;
+    [SerializeField] private float secondsToDestroy = 1000f; // Initalizing the float
 
     // Start is called before the first frame update
     void Start()
     {
-        Destroy(gameObject, secondsToDestroy);
+        Destroy(gameObject, secondsToDestroy); // Destroy game the gameObject after a certain amount of time
     }
 }
