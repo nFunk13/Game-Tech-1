@@ -1393,7 +1393,7 @@ MonoBehaviour:
   ySpeed: 5
   boundsLeft: -2.1
   boundsRight: 2.3
-  boundsUp: 4.3
+  boundsUp: 1.5
   boundsDown: -4.65
 --- !u!60 &1182717116
 PolygonCollider2D:
