@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 6623872372343783650}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.1427, y: 1.7931, z: 0}
-  m_LocalScale: {x: 0.1263062, y: 2.5220664, z: 1}
+  m_LocalPosition: {x: -0.113, y: 1.5397, z: 0}
+  m_LocalScale: {x: 0.06698018, y: 1.5084479, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -177,7 +177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 500
-  laserLife: 400
+  laserLife: 50
   lifecount: 0
 --- !u!82 &4364263768015530174
 AudioSource:

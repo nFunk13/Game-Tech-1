@@ -1694,8 +1694,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionPrefab: {fileID: 4497493874272884347, guid: d549445a87cc7a24f8eb1500f0bd0d16, type: 3}
-  health: 4
-  maxHealth: 4
+  health: 6
+  maxHealth: 6
   healAmount: 1
   nextScene: End_Scene
   enemyDamage: 1
@@ -2302,7 +2302,6 @@ MonoBehaviour:
   enemyDamageIncreaseTextPrefab: {fileID: 6900999186201998569, guid: 0177e9bdfbeb52641a2e9d1effb256b0, type: 3}
   enemyNumberIncreaseTextPrefab: {fileID: 6900999186201998569, guid: 1d3ed4e2da65d554fba8529c7c0bbfe2, type: 3}
   enemyCollision: {fileID: -7653482734093040405, guid: 8d68f3bd1a4560a4baa67738980d063f, type: 3}
-  nextScene: 
 --- !u!4 &2128886971
 Transform:
   m_ObjectHideFlags: 0
