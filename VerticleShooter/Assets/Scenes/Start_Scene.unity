@@ -144,7 +144,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: d62783b2ff0ed6649a091fef062f8dd2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.66
+      value: -0.18
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: d62783b2ff0ed6649a091fef062f8dd2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -218,7 +218,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -166, y: 124}
+  m_AnchoredPosition: {x: -48.8, y: 124}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &128818576
@@ -281,8 +281,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -365,7 +365,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -225.5, y: -553.5}
+  m_AnchoredPosition: {x: -225.1, y: -771.8}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &595700575
@@ -422,8 +422,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -654,7 +654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: 84866f2f8d977994eacd5314a91178c2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.064502
+      value: -0.51
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: 84866f2f8d977994eacd5314a91178c2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -844,7 +844,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -593}
+  m_AnchoredPosition: {x: -123, y: -439}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1690751624
@@ -894,8 +894,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -966,7 +966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: f69eb521a2c5f96498d69a60f2d9af2f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.4649158
+      value: -0.92
       objectReference: {fileID: 0}
     - target: {fileID: 7761143189205718978, guid: f69eb521a2c5f96498d69a60f2d9af2f, type: 3}
       propertyPath: m_LocalPosition.z
