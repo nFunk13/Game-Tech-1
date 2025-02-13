@@ -6,7 +6,6 @@ public class Enemy : MonoBehaviour
 {
     float respawnX; // where the enemies will respawn on the x axis
     float respawnY = 6; // where the enemies will respawn on the y axis
-    public static int DamageDealt = 1; // how much damage the enmies will deal
 
     // Start is called before the first frame update
     void Start()

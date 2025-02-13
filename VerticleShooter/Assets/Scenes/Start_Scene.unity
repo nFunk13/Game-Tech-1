@@ -388,10 +388,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[Insert Name]
+  m_text: 'The Defeator
 
 
-    Defeat the Enemies
+    You are the Defeator
+
+    Therefore, defeat the enemies
 
 '
   m_isRightToLeft: 0

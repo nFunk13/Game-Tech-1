@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*Simple Health Bar Unity Tutorial. Directed by Gatsby, 2023. YouTube, https://www.youtube.com/watch?v=lYZayXViTN8. Accessed 5 Feb. 2025
+ * I used this video to learn how to make a health bar
+ */
+
 public class HealthBarUI : MonoBehaviour
 {
     // Initalizing variables for the HealthBarUI

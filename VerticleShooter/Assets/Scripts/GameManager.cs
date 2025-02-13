@@ -41,6 +41,10 @@ public class GameManager : MonoBehaviour
         EnemyArray = GameObject.FindGameObjectsWithTag("Enemy"); // loads EnemyArray with any objects tagged as "Enemy"
         enemyCollision.enemyHealth = 1; // sets the enemy health to 1
         InitEnemies(); // Calls InitEnemies function
+        if (SceneManager.GetActiveScene().name == "Verticle_Shooter_Level_Scene")
+        {
+            playerDamage = 1; // Resets player damage
+        }
     }
 
     void InitEnemies()

@@ -55,6 +55,12 @@ public class Ship : MonoBehaviour
     private void Start()
     {
         healthBar.SetMaxHealth(maxHealth); //Sets max health of the bar to equal the max health of the player
+        if (SceneManager.GetActiveScene().name == "Verticle_Shooter_Level_Scene")
+        {
+            maxHealth = 6; // Resets players max health
+            health = 6; // Resets players health
+            enemyDamage = 1; // resets enemy damage
+        }
     }
 
     void Update()
@@ -76,7 +82,7 @@ public class Ship : MonoBehaviour
      * Technologies, Unity. Unity - Scripting API: Application.Quit. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application.Quit.html. Accessed 12 Feb. 2025.
      * I used the Unity manual to remind myself the formatting for quitting a game
      */
-    void CheckDeath()
+void CheckDeath()
     {
         //Switches to end_Scene if the player reaches zero health
         if (health <= 0)

@@ -1,11 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI.Table;
+using static UnityEngine.UIElements.UxmlAttributeDescription;
+using UnityEngine.UIElements;
 
 
 /*
- * How to Make Enemy Be Killed by a Bullet in Unity 2D Game | OnCollisionEnter2D Unity 2D Tutorial. Directed by Alexander Zotov, 2017. YouTube, https://www.youtube.com/watch?v=LMOGPN5p4NU.
+ * How to Make Enemy Be Killed by a Bullet in Unity 2D Game | OnCollisionEnter2D Unity 2D Tutorial. Directed by Alexander Zotov, 2017. YouTube, https://www.youtube.com/watch?v=LMOGPN5p4NU. Accessed 2 Feb. 2025 
  * I used this video to teach me a way to destroy the laser upon contacting the enemy
+ * 
+ * “Using a Custom Rotation in ‘Instantiate’ - Questions & Answers.” Unity Discussions, 15 Feb. 2013, https://discussions.unity.com/t/using-a-custom-rotation-in-instantiate/63336. Accessed 12 Feb. 2025
+ * I used this forum to figure out how to rotate an object when it is instantiated
  */
 
 public class EnemyCollision : MonoBehaviour
@@ -69,9 +75,12 @@ public class EnemyCollision : MonoBehaviour
     {
         int number = RandomNumberCapsule(); // Calls RandomNumberCapsule function
 
-        if (number % 9 > 5) // Checks if the remainder of number divided by 9 is greater than 4
+        if (number % 9 > 7) // Checks if the remainder of number divided by 9 is greater than 4
         {
-            Debug.Log("Capsule Spawns");
+            /* “Using a Custom Rotation in ‘Instantiate’ -Questions & Answers.” Unity Discussions, 15 Feb. 2013, https://discussions.unity.com/t/using-a-custom-rotation-in-instantiate/63336. Accessed 12 Feb. 2025
+             * Here is where I used the forum to figure out how to rotate an object when it is instantiated
+             */
+                       Debug.Log("Capsule Spawns");
             if (number % 3 == 0) // Checks if the remainder of number divided by 3 is equal to 0
             {
                 Instantiate(healthCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates healthCapsule where enemy is defeated
