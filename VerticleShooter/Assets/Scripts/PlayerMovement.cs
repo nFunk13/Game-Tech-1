@@ -7,8 +7,8 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] float xMove = 10f, yMove = 10f; // sets the movement speed for the x and y axis
     [SerializeField] float xSpeed = 10f, ySpeed = 10f; // sets the speed for the x and y axis
-    [SerializeField] float boundsLeft = -2.1f, boundsRight = -2.1f, boundsUp = -1f, boundsDown = -4.45f; // sets the bounds for the game
-
+    [SerializeField] float boundsLeft = -2.1f, boundsRight = -2.1f, boundsDown = -4.45f; // sets the bounds for the game
+    public float boundsUp = -1f;
 
     Rigidbody2D rb; // stores the rigidbody in rb
 
