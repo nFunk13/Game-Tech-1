@@ -17,11 +17,12 @@ public class SceneSwitcher : MonoBehaviour
     //Got Owen Manchek's help with this section of code
     private void Awake()
     {
-        Screen.SetResolution(450, 800, false);
+        MySetResolution();
     }
     void Update()
     {
         CheckSwitch(); // Calls CheckSwitch
+        QuitGame(); // Calls QuitGame
     }
 
     void CheckSwitch()
@@ -30,9 +31,19 @@ public class SceneSwitcher : MonoBehaviour
         {
             SceneManager.LoadScene(nextScene);
         }
+    }
+
+    //Got Owen Manchek's help with this section of code
+    void MySetResolution()
+    {
+        Screen.SetResolution(450, 800, false);
+    }
+
+    void QuitGame()
+    {
         if (Input.GetKey(KeyCode.Escape))
         {
-            Application.Quit();
+            Application.Quit(); // Quits the game when escape is clicked
         }
     }
 }
