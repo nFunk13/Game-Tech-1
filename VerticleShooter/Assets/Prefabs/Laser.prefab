@@ -177,7 +177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 500
-  laserLife: 0.6
+  laserLife: 0.25
   lifecount: 0
 --- !u!82 &4364263768015530174
 AudioSource:

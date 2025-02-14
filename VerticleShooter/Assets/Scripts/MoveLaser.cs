@@ -6,9 +6,6 @@ public class MoveLaser : MonoBehaviour
 {
     [SerializeField] float speed = 500f; // Speed of the laser is initalize
     [SerializeField] float laserLife = 6f, lifecount = 0f; // Initalize the life of the laser and the life of the laser
-
-    PlayerMovement playerMovement;
-
     // Start is called before the first frame update
     void Start()
     {
