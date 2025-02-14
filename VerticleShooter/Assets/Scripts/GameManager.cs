@@ -75,7 +75,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Got help fro Jordan, a game design tutor, to respawn the enemies through instantiating
+    // Got help from Brody, a game design tutor, to respawn the enemies through instantiating
     public void RespawnEnemies(int arrayLocation)
     {
         float xPosition = Random.Range(0 - xRange, 0 + xRange); // Creates a random x value in range
