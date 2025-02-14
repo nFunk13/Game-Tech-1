@@ -75,7 +75,7 @@ public class EnemyCollision : MonoBehaviour
     {
         int number = RandomNumberCapsule(); // Calls RandomNumberCapsule function
 
-        if (number % 19 >= 13) // Checks if the remainder of number divided by 9 is greater than 4
+        if (number % 22 >= 18) // Checks if the remainder of number divided by 9 is greater than 4
         {
             /* “Using a Custom Rotation in ‘Instantiate’ -Questions & Answers.” Unity Discussions, 15 Feb. 2013, https://discussions.unity.com/t/using-a-custom-rotation-in-instantiate/63336. Accessed 12 Feb. 2025
              * Here is where I used the forum to figure out how to rotate an object when it is instantiated
@@ -98,7 +98,7 @@ public class EnemyCollision : MonoBehaviour
 
     int RandomNumberCapsule() // Function to generate a random number
     {
-        int randomNumber = Random.Range(1, 19); // Creates a random number between 1 and 3
+        int randomNumber = Random.Range(1, 22); // Creates a random number between 1 and 3
         return randomNumber; // Returns the value of the random number
     }
 }

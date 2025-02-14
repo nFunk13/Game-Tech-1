@@ -13,7 +13,11 @@ using UnityEngine.SceneManagement;
 public class SceneSwitcher : MonoBehaviour
 {
     [SerializeField] string nextScene; // Initalize string for the next scene
-        
+
+    private void Awake()
+    {
+        Screen.SetResolution(450, 800, false);
+    }
     void Update()
     {
         CheckSwitch(); // Calls CheckSwitch

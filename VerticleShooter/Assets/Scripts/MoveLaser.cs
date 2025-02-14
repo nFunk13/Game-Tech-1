@@ -20,8 +20,8 @@ public class MoveLaser : MonoBehaviour
 
     void CheckLife()
     {
-        lifecount++; // Increases lifecount by 1
-        if (lifecount == laserLife)
+        lifecount += Time.deltaTime; // Increases lifecount by 1
+        if (lifecount >= laserLife)
         {
             Destroy(gameObject); // Destroys the laser when lifecount is the same value as laserlife
         }
