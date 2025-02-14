@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 6623872372343783650}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0873, y: 1.5397, z: 0}
-  m_LocalScale: {x: 0.111354, y: 1.5, z: 1}
+  m_LocalPosition: {x: -0.113, y: 1.5397, z: 0}
+  m_LocalScale: {x: 0.06698018, y: 1.5084479, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 3625043607559282579, guid: f2354b7b70dd6d944a4ceaedd9db236b, type: 3}
-  m_Color: {r: 1, g: 0.96862745, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -177,8 +177,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 500
-  laserLife: 0.2
-  lifeCount: 0
+  laserLife: 0.6
+  lifecount: 0
 --- !u!82 &4364263768015530174
 AudioSource:
   m_ObjectHideFlags: 0
