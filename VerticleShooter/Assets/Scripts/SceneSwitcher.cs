@@ -14,6 +14,7 @@ public class SceneSwitcher : MonoBehaviour
 {
     [SerializeField] string nextScene; // Initalize string for the next scene
 
+    //Got Owen Manchek's help with this section of code
     private void Awake()
     {
         Screen.SetResolution(450, 800, false);
