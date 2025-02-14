@@ -5,7 +5,8 @@ using UnityEngine;
 public class MoveLaser : MonoBehaviour
 {
     [SerializeField] float speed = 500f; // Speed of the laser is initalize
-    [SerializeField] float laserLife = 6f, lifecount = 0f; // Initalize the life of the laser and the life of the laser
+    public float laserLife = 6f; // Initalize how long the laser can be alive for
+    [SerializeField] float lifeCount = 0f; // Initalize the starting count of the laser.
 
     PlayerMovement playerMovement;
 
@@ -23,8 +24,8 @@ public class MoveLaser : MonoBehaviour
 
     void CheckLife()
     {
-        lifecount += Time.deltaTime; // Increases lifecount by 1
-        if (lifecount >= laserLife)
+        lifeCount += Time.deltaTime; // Increases lifecount by 1
+        if (lifeCount >= laserLife)
         {
             Destroy(gameObject); // Destroys the laser when lifecount is the same value as laserlife
         }
