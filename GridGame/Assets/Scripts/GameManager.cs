@@ -21,9 +21,9 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        instance = this;
         InitGridHolder();
         BuildGrid();
+        instance = this;
     }
 
     // Update is called once per frame
@@ -50,8 +50,8 @@ public class GameManager : MonoBehaviour
         }
 
         instance.nameTF.text = square.name;
-        instance.columnTF.text = square.gridPosition.x.ToString();
-        instance.rowTF.text = square.gridPosition.y.ToString();
+        instance.rowTF.text = square.gridPosition.x.ToString();
+        instance.columnTF.text = square.gridPosition.y.ToString();
     }
 
     void BuildGrid()
@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
             for (int j = 0; j < cols; j++)
             {
                 Square square = Instantiate(squarePrefab, gridHolder.transform);
-                Vector2 newPosition = new Vector2(j + (j + SPACER), i + (SPACER * i));
+                Vector2 newPosition = new Vector2(j + (j * SPACER), i + (SPACER * i));
                 square.transform.localPosition = newPosition;
                 square.name = "Square_" + i + "_" + j;
                 square.gridPosition = new Vector2Int(i, j);
