@@ -144,3 +144,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gridPosition: {x: 0, y: 0}
+  mouseOverMaterial: {fileID: 2100000, guid: 93e570def9b57014fb3307ae46056df8, type: 2}
