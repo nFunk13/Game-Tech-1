@@ -18,6 +18,8 @@ public class Ship : MonoBehaviour
 
     [SerializeField] private GameManager gameManager; // Aloowing variables in GameManager script to be modified in this script
 
+    [SerializeField] private MoveLaser moveLaser; // Allows access to the MoveLaser script
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         enemyDamage = GameManager.enemyDamage; // Setting the enemy damage
@@ -49,6 +51,12 @@ public class Ship : MonoBehaviour
         {
             GameManager.playerDamage += 1; //Increases the damage the player does
             Debug.Log(GameManager.playerDamage);
+        }
+
+        if (collision.gameObject.tag == "Laser_Life_Capsule")
+        {
+            Debug.Log("LaserLife Increase");
+            MoveLaser.laserLife += 0.1f; // Increases the value of laserLife from MoveLaser by 0.05
         }
     }
 

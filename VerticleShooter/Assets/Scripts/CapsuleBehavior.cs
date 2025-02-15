@@ -19,14 +19,20 @@ public class CapsuleBehavior : MonoBehaviour
     {
         float xPos = 2f; // Sets the xPos for the text
         float yPos = -2.5f; // Sets the yPos for the text
+        float xPos2 = 2f;
+        float yPos2 = -2f;
         Vector2 position = new Vector2(xPos, yPos); // The position that the text will spawn in using the two variables
-
+        Vector2 position2 = new Vector2(xPos2, yPos2);
         if (collision.gameObject.tag == "Ship")
         {
             // Here is where I implemented the scripting that Red Devils Esports showed off in his video
             if (gameObject.tag == "Damage_Capsule")
             {
                 Instantiate(capsuleText, position, Quaternion.identity);// Creates Damage text
+            }
+            if (gameObject.tag == "Laser_Life_Capsule")
+            {
+                Instantiate(capsuleText, position2, Quaternion.identity);
             }
             Destroy(gameObject); //Destroys the capsule that is triggered
         }

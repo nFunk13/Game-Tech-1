@@ -16,10 +16,11 @@ using UnityEngine.UIElements;
 
 public class EnemyCollision : MonoBehaviour
 {
-    public GameObject explosionPrefab; // Creates a game object for the explosion prefab to be stored in
-    public GameObject healthCapsulePrefab; // Creates a game object for the heath capsule prefab to be stored in
-    public GameObject maxHealthCapsulePrefab; // Creates a game object for the max heath capsule prefab to be stored in
-    public GameObject damageCapsulePrefab; // Creates a game object for the damage capsule prefab to be stored in
+    [SerializeField] GameObject explosionPrefab; // Creates a game object for the explosion prefab to be stored in
+    [SerializeField] GameObject healthCapsulePrefab; // Creates a game object for the heath capsule prefab to be stored in
+    [SerializeField] GameObject maxHealthCapsulePrefab; // Creates a game object for the max heath capsule prefab to be stored in
+    [SerializeField] GameObject damageCapsulePrefab; // Creates a game object for the damage capsule prefab to be stored in
+    [SerializeField] GameObject laserLifeCapsulePrefab; // Creates a game object for the laser life capsule prefab to be stored in
 
     // Initalizing the health of the enemy
     public int enemyHealth = 1;
@@ -75,30 +76,34 @@ public class EnemyCollision : MonoBehaviour
     {
         int number = RandomNumberCapsule(); // Calls RandomNumberCapsule function
 
-        if (number % 22 >= 18) // Checks if the remainder of number divided by 9 is greater than 4
+        if (number % 28 >= 20) // Checks if the remainder of number divided by 9 is greater than 4
         {
             /* “Using a Custom Rotation in ‘Instantiate’ -Questions & Answers.” Unity Discussions, 15 Feb. 2013, https://discussions.unity.com/t/using-a-custom-rotation-in-instantiate/63336. Accessed 12 Feb. 2025
              * Here is where I used the forum to figure out how to rotate an object when it is instantiated
              */
                        Debug.Log("Capsule Spawns");
-            if (number % 3 == 0) // Checks if the remainder of number divided by 3 is equal to 0
+            if (number % 4 == 0) // Checks if the remainder of number divided by 3 is equal to 0
             {
                 Instantiate(healthCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates healthCapsule where enemy is defeated
             }
-            else if (number % 3 == 1) // Checks if the remainder of number divided by 3 is equal to 1
+            else if (number % 4 == 1) // Checks if the remainder of number divided by 3 is equal to 1
             {
                 Instantiate(maxHealthCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates maxHealthCapsule where the enemy is defeated
             }
-            else if (number % 3 == 2) // Checks if the remainder of number divided by 3 is equal to 2
+            else if (number % 4 == 2) // Checks if the remainder of number divided by 3 is equal to 2
             {
                 Instantiate(damageCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates damageCapsule where enemy is defeated
+            }
+            else if (number % 4 == 3) // Checks if the remainder of number divided by 3 is equal to 2
+            {
+                Instantiate(laserLifeCapsulePrefab, transform.position, Quaternion.Euler(new Vector3(0, 0, 90))); // Creates damageCapsule where enemy is defeated
             }
         }
     }
 
     int RandomNumberCapsule() // Function to generate a random number
     {
-        int randomNumber = Random.Range(1, 22); // Creates a random number between 1 and 3
+        int randomNumber = Random.Range(1, 28); // Creates a random number between 1 and 3
         return randomNumber; // Returns the value of the random number
     }
 }

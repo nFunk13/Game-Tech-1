@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
  * I used the Unity Documentation to help create a random number
+ * 
  * Tips & Tricks - Adding Game Object Text When Destroyed. Directed by Red Devils Esports, 2023. YouTube, https://www.youtube.com/watch?v=5JfUhEC-MxE. Accessed 11 Feb. 2025
  * I used this video to learn how to make text appear on screen something is destroyed and delete it after a short period of time
  */
