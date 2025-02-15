@@ -40,6 +40,11 @@ public class Square : MonoBehaviour
         spriteRenderer.material.color = originalColor;
     }
 
+    private void OnMouseDown()
+    {
+        GameManager.OnDown(this); // This refers to the object that exists in memory memory
+    }
+
     // Start is called before the first frame update
     void Start()
     {
