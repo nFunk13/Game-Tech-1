@@ -29,7 +29,7 @@ public class SceneSwitcher : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            SceneManager.LoadScene(nextScene);
+            SceneManager.LoadScene(nextScene); // Switches to the next scene
         }
     }
 

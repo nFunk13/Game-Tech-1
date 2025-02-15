@@ -48,6 +48,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.Escape))
+        {
+            Application.Quit(); // Quits the game when the escape key is pressed
+        }
+    }
+
     void InitEnemies()
     {
         //Initalizes the enemies
