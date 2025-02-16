@@ -18,12 +18,21 @@ public class GameManager : MonoBehaviour
 
     private static GameManager instance;
 
-    public GameObject player;
+    public Color[] squareColorsArray;
+
+    Square firstSquare;
+    Square secondSquare;
+
+    //A list to randomize and assign colors
+    public List<Color> squareColorsList = new List<Color>();
+
+    //public GameObject player;
 
     // Start is called before the first frame update
     void Start()
     {
         InitGridHolder();
+        ColorsArrayToList();
         BuildGrid();
         instance = this;
     }
@@ -67,13 +76,90 @@ public class GameManager : MonoBehaviour
                 square.transform.localPosition = newPosition;
                 square.name = "Square_" + i + "_" + j;
                 square.gridPosition = new Vector2Int(i, j);
+                square.hiddenColor = GetRandomColor();
             }
         }
+    }
+
+    //Define colors in the squarecolorsArray in the Unity Editor under GameManager
+    void ColorsArrayToList()
+    {
+        //instance.squareColorsList = new List<Color>();
+        foreach (Color color in squareColorsArray)
+        {
+            squareColorsList.Add(color);
+            squareColorsList.Add(color);
+        }
+    }
+
+    public Color GetRandomColor()
+    {
+        int rNum = Random.Range(0, squareColorsList.Count);
+        Color color = squareColorsList[rNum];
+        squareColorsList.RemoveAt(rNum);
+        return color;
     }
 
     public static void OnDown(Square square = null)
     {
         //instance.player.GetComponent<Player>().MovePlayer(square);
-        instance.player.GetComponent<Player>().LerpPlayer(square);
+        //instance.player.GetComponent<Player>().LerpPlayer(square);
+        if (instance.firstSquare == null)
+        {
+            instance.FirstTurn(square);
+        }
+        else
+        {
+            instance.SecondTurn(square);
+        }
     }
+
+    void FirstTurn(Square square = null)
+    {
+        instance.firstSquare = square;
+        square.ShowColor();
+    }
+
+    void SecondTurn(Square square = null)
+    {
+        if (instance.secondSquare == null)
+        {
+            instance.secondSquare = square;
+            square.ShowColor();
+            StartCoroutine(instance.CheckMatch(firstSquare, secondSquare));
+        }
+    }
+
+    IEnumerator CheckMatch(Square firstSquare, Square secondSquare)
+    {
+        yield return new WaitForSeconds(1);
+        Debug.Log("CheckMathch");
+        if (firstSquare.hiddenColor == secondSquare.hiddenColor && firstSquare != secondSquare)
+        {
+            Match();
+            Debug.Log("Match");
+        }
+        else
+        {
+            NoMatch(firstSquare, secondSquare);
+            Debug.Log("NoMatch");
+        }
+    }
+
+    void Match()
+    {
+        instance.firstSquare.SetActive(false);
+        instance.secondSquare.SetActive(false);
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+    }
+
+    void NoMatch(Square firstSquare, Square secondSquare)
+    {
+        instance.firstSquare.ResetColor();
+        instance.secondSquare.ResetColor();
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+    }
+
 }
