@@ -151,11 +151,7 @@ public class GameManager : MonoBehaviour
             NoMatch(firstSquare, secondSquare);
             Debug.Log("NoMatch");
         }
-
-        if (numberOfSquares == 0)
-        {
-            BuildGrid();
-        }
+        ResetBoard();
     }
 
     void Match()
@@ -173,5 +169,17 @@ public class GameManager : MonoBehaviour
         instance.secondSquare.ResetColor();
         instance.firstSquare = null;
         instance.secondSquare = null;
+    }
+
+    void ResetBoard()
+    {
+        if (numberOfSquares == 0)
+        {
+            RoundCounter.roundNumber = RoundCounter.roundNumber + 1;
+            Destroy(gridHolder);
+            InitGridHolder();
+            ColorsArrayToList();
+            BuildGrid();
+        }
     }
 }
