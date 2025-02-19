@@ -13,6 +13,11 @@ public class Square : MonoBehaviour
 
     //This stores the GameObject's original color
     Color originalColor;
+    //create a Hidden Color to discover
+    public Color hiddenColor;
+
+    //Is the Square active?
+    public bool isActive = false;
 
     //Get the GameObjects's spriteRenderer to access the GameObject's material and color
     SpriteRenderer spriteRenderer; // A spriteRenderer to get and swap colors
@@ -31,7 +36,7 @@ public class Square : MonoBehaviour
     {
         Debug.Log(name);
         GameManager.UpdateUI(this);
-        spriteRenderer.material.color = mouseOverColor;
+        //spriteRenderer.material.color = mouseOverColor;
     }
 
     void OnMouseExit()
@@ -43,6 +48,31 @@ public class Square : MonoBehaviour
     void OnMouseDown()
     {
         GameManager.OnDown(this);
+    }
+
+    public void SetColor(Color color)
+    {
+        spriteRenderer.material.color = color;
+    }
+
+    public void ResetColor()
+    {
+        spriteRenderer.material.color = originalColor;
+    }
+
+    public void ShowColor()
+    {
+        spriteRenderer.material.color = hiddenColor;
+    }
+
+    public Color GetColor()
+    {
+        return spriteRenderer.material.color;
+    }
+
+    public void SetActive(bool isActive)
+    {
+        this.gameObject.SetActive(isActive);
     }
 
     // Start is called before the first frame update
