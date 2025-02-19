@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEditor.Sprites;
+using Unity.Collections.LowLevel.Unsafe;
 public class GameManager : MonoBehaviour
 {
 
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
 
     Square firstSquare;
     Square secondSquare;
+
+    [SerializeField] int numberOfSquares = 0;
 
     private static GameManager instance;
 
@@ -80,6 +83,7 @@ public class GameManager : MonoBehaviour
                 square.name = "Square_" + i + "_" + j;
                 square.gridPosition = new Vector2Int(i, j);
                 square.hiddenColor = GetRandomColor();
+                numberOfSquares++;
             }
         }
     }
@@ -147,6 +151,11 @@ public class GameManager : MonoBehaviour
             NoMatch(firstSquare, secondSquare);
             Debug.Log("NoMatch");
         }
+
+        if (numberOfSquares == 0)
+        {
+            BuildGrid();
+        }
     }
 
     void Match()
@@ -155,6 +164,7 @@ public class GameManager : MonoBehaviour
         instance.secondSquare.SetActive(false);
         instance.firstSquare = null;
         instance.secondSquare = null;
+        numberOfSquares -= 2;
     }
 
     void NoMatch(Square firstSquare, Square secondSquare)
