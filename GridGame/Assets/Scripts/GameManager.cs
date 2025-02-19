@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
 
     private static GameManager instance;
 
+    public GameObject player;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -67,5 +69,10 @@ public class GameManager : MonoBehaviour
                 square.gridPosition = new Vector2Int(i, j);
             }
         }
+    }
+    public static void OnDown(Square square = null)
+    {
+        //instance.player.GetComponent<Player>().MovePlayer(square);
+        instance.player.GetComponent<Player>().LerpPlayer(square);
     }
 }
