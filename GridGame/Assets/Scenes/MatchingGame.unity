@@ -642,6 +642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   roundNumberText: {fileID: 1116133940}
+  roundNumber: 0
 --- !u!114 &280796028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -655,7 +656,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
-  remainingTime: 60
+  remainingTime: 0
+  timeLimitOne: 90
+  timeLimitTwo: 75
+  timeLimitThree: 60
 --- !u!1 &389752852
 GameObject:
   m_ObjectHideFlags: 0
@@ -1152,6 +1156,8 @@ MonoBehaviour:
   nameTF: {fileID: 157713989}
   rowTF: {fileID: 158600652}
   columnTF: {fileID: 1796731632}
+  timer: {fileID: 280796028}
+  roundCounter: {fileID: 280796027}
   numberOfSquares: 0
   squareColorsArray:
   - {r: 1, g: 0, b: 0, a: 1}
