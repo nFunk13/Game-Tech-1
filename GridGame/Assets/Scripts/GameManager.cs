@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
 
     public Timer timer;
 
+    public RoundCounter roundCounter;
+
     [SerializeField] int numberOfSquares = 0;
 
     private static GameManager instance;
@@ -177,12 +179,29 @@ public class GameManager : MonoBehaviour
     {
         if (numberOfSquares == 0)
         {
-            timer.remainingTime = timer.startingTime;
-            RoundCounter.roundNumber = RoundCounter.roundNumber + 1;
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            ResetTimer();
             Destroy(gridHolder);
             InitGridHolder();
             ColorsArrayToList();
             BuildGrid();
         }
     }
+
+    void ResetTimer()
+    {
+        if (roundCounter.roundNumber % 3 == 0)
+        {
+            timer.remainingTime = timer.timeLimitOne;
+        }
+        else if (roundCounter.roundNumber % 3 == 1)
+        {
+            timer.remainingTime = timer.timeLimitTwo;
+        }
+        else if (roundCounter.roundNumber % 3 == 2)
+        {
+            timer.remainingTime = timer.timeLimitThree;
+        }
+    }
+
 }

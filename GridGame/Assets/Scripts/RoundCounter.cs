@@ -8,7 +8,7 @@ public class RoundCounter : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI roundNumberText;
 
-    public static int roundNumber = 0;
+    public int roundNumber = 0;
 
     // Update is called once per frame
     void Update()

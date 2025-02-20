@@ -15,11 +15,13 @@ public class Timer : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI timerText;
     public float remainingTime;
-    public int startingTime;
+    public int timeLimitOne = 60;
+    public int timeLimitTwo = 45;
+    public int timeLimitThree = 30;
 
     private void Start()
     {
-        startingTime = (int)remainingTime;
+        remainingTime = timeLimitOne;
     }
 
     // Update is called once per frame
