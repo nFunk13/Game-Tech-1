@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviour
     Square firstSquare;
     Square secondSquare;
 
+    public Timer timer;
+
     [SerializeField] int numberOfSquares = 0;
 
     private static GameManager instance;
@@ -175,6 +177,7 @@ public class GameManager : MonoBehaviour
     {
         if (numberOfSquares == 0)
         {
+            timer.remainingTime = timer.startingTime;
             RoundCounter.roundNumber = RoundCounter.roundNumber + 1;
             Destroy(gridHolder);
             InitGridHolder();
