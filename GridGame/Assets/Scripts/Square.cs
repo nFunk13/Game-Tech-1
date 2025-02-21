@@ -36,7 +36,6 @@ public class Square : MonoBehaviour
     {
         Debug.Log(name);
         GameManager.UpdateUI(this);
-        //spriteRenderer.material.color = mouseOverColor;
     }
 
     void OnMouseExit()
@@ -73,17 +72,5 @@ public class Square : MonoBehaviour
     public void SetActive(bool isActive)
     {
         this.gameObject.SetActive(isActive);
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

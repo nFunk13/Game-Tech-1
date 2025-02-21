@@ -47,12 +47,6 @@ public class GameManager : MonoBehaviour
 
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void InitGridHolder()
     {
         gridHolder = new GameObject();
@@ -95,7 +89,6 @@ public class GameManager : MonoBehaviour
     // Define colors in the squareColorsArray in the Unity Editor under GameManager
     void ColorsArrayToList()
     {
-        //instance.squareColorsList = new List<Color>();
         foreach (Color color in squareColorsArray)
         {
             squareColorsList.Add(color);
@@ -113,8 +106,6 @@ public class GameManager : MonoBehaviour
 
     public static void OnDown(Square square = null)
     {
-        //instance.player.GetComponent<Player>().MovePlayer(square);
-        //instance.player.GetComponent<Player>().LerpPlayer(square);
         if (instance.firstSquare == null)
         {
             instance.FirstTurn(square);
@@ -122,6 +113,16 @@ public class GameManager : MonoBehaviour
         else
         {
             instance.SecondTurn(square);
+        }
+    }
+
+    // There is probably a much better way to get the firstSquare's hidden color to remain visible
+    // Ask tutor about this
+    private void Update()
+    {
+        if (firstSquare != null)
+        {
+            firstSquare.ShowColor();
         }
     }
 
