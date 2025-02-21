@@ -26,11 +26,13 @@ public class CapsuleBehavior : MonoBehaviour
             // Here is where I implemented the scripting that Red Devils Esports showed off in his video
             if (gameObject.tag == "Damage_Capsule")
             {
+                // Here is where I implement Red Devils Esports video to create the text
                 Instantiate(capsuleText, position, Quaternion.identity);// Creates Damage text
             }
             if (gameObject.tag == "Laser_Life_Capsule")
             {
-                Instantiate(capsuleText, position2, Quaternion.identity);
+                // Here is where I implement Red Devils Esports video to create the text
+                Instantiate(capsuleText, position2, Quaternion.identity); // Creates Laser increase text
             }
             Destroy(gameObject); //Destroys the capsule that is triggered
         }

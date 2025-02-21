@@ -9,6 +9,9 @@ using UnityEngine.SceneManagement;
  * 
  * Tips & Tricks - Adding Game Object Text When Destroyed. Directed by Red Devils Esports, 2023. YouTube, https://www.youtube.com/watch?v=5JfUhEC-MxE. Accessed 11 Feb. 2025
  * I used this video to learn how to make text appear on screen something is destroyed and delete it after a short period of time
+ * 
+ * Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
+ * I used the Unity Manual to learn how to create a random number
  */
 
 public class GameManager : MonoBehaviour
@@ -137,9 +140,7 @@ public class GameManager : MonoBehaviour
         InitEnemies(); // Calls the InitEnemies function
     }
 
-    /* Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
-     * Here is where I used the Unity Documentation to create a random number
-     */
+    //Here is where I used the Unity Documentation to create a random number
     int RandomNumber()
     {
         int randomNumber = Random.Range(1, 4); // Creates a random number between 1 and 3

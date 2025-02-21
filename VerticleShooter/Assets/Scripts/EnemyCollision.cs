@@ -12,6 +12,9 @@ using UnityEngine.UIElements;
  * 
  * “Using a Custom Rotation in ‘Instantiate’ - Questions & Answers.” Unity Discussions, 15 Feb. 2013, https://discussions.unity.com/t/using-a-custom-rotation-in-instantiate/63336. Accessed 12 Feb. 2025
  * I used this forum to figure out how to rotate an object when it is instantiated
+ * 
+ * Technologies, Unity. Unity - Scripting API: Random.Range. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html. Accessed 7 Feb. 2025.
+ * I used the Unity Manual to learn how to create a random number
  */
 
 public class EnemyCollision : MonoBehaviour
@@ -101,6 +104,7 @@ public class EnemyCollision : MonoBehaviour
         }
     }
 
+    // Here is where I used the Unity Manual to create a random number
     int RandomNumberCapsule() // Function to generate a random number
     {
         int randomNumber = Random.Range(1, 28); // Creates a random number between 1 and 3
