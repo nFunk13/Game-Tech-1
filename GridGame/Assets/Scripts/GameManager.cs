@@ -229,7 +229,7 @@ public class GameManager : MonoBehaviour
      */
     void switchScenes()
     {
-        if (roundCounter.roundNumber % 3 == 0 /*&& roundCounter.roundNumber > 2*/)
+        if (roundCounter.roundNumber % 3 == 0 /*&& roundCounter.roundNumber > 2*/) //test
         {
             Destroy(gridHolder);
             Debug.Log("Next Scene");
