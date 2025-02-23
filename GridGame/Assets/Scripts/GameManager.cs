@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
 
     Square firstSquare;
     Square secondSquare;
+    Square thirdSquare;
 
     public Timer timer;
 
@@ -123,9 +124,13 @@ public class GameManager : MonoBehaviour
         {
             instance.FirstTurn(square);
         }
-        else
+        else if (instance.secondSquare == null)
         {
             instance.SecondTurn(square);
+        }
+        else if (instance.thirdSquare == null && SceneManager.GetActiveScene().name == "MatchingGame_4x6")
+        {
+            instance.ThirdTurn(square);
         }
     }
 
@@ -148,38 +153,81 @@ public class GameManager : MonoBehaviour
         {
             instance.secondSquare = square;
             square.ShowColor();
-            StartCoroutine(instance.CheckMatch(firstSquare, secondSquare));
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4")
+            {
+                StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare));
+            }
         }
     }
 
-    IEnumerator CheckMatch(Square firstSquare, Square secondSquare)
+    void ThirdTurn(Square square = null)
+    {
+        if (instance.thirdSquare == null)
+        {
+            instance.thirdSquare = square;
+            square.ShowColor();
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x6")
+            {
+                StartCoroutine(instance.CheckMatchThree(firstSquare, secondSquare, thirdSquare));
+            }
+        }
+    }
+
+    IEnumerator CheckMatchTwo(Square firstSquare, Square secondSquare)
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
         if (firstSquare.hiddenColor == secondSquare.hiddenColor && firstSquare != secondSquare)
         {
-            Match();
+            MatchTwo();
             Debug.Log("Match");
         }
         else
         {
-            NoMatch(firstSquare, secondSquare);
+            NoMatchTwo(firstSquare, secondSquare);
             Debug.Log("NoMatch");
         }
-        ResetBoard();
     }
 
-    void Match()
+    IEnumerator CheckMatchThree(Square firstSquare, Square secondSquare, Square thirdSquare)
+    {
+        yield return new WaitForSeconds(1);
+        Debug.Log("CheckMatch");
+        if (firstSquare.hiddenColor == secondSquare.hiddenColor && firstSquare != secondSquare)
+        {
+            if (secondSquare.hiddenColor == thirdSquare.hiddenColor && secondSquare != thirdSquare)
+            {
+                MatchThree();
+                Debug.Log("Match");
+            }
+        }
+        else
+        {
+            NoMatchThree(firstSquare, secondSquare, thirdSquare);
+            Debug.Log("NoMatch");
+        }
+    }
+
+    void MatchTwo()
     {
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
         instance.firstSquare = null;
         instance.secondSquare = null;
         numberOfSquares -= 2;
-        switchScenes();
+        if (numberOfSquares == 0)
+        {
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            ResetBoard();
+        }
+        else if (numberOfSquares == 0 && roundCounter.roundNumber % 3 == 0 && roundCounter.roundNumber > 2)
+        {
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes();
+        }
     }
 
-    void NoMatch(Square firstSquare, Square secondSquare)
+    void NoMatchTwo(Square firstSquare, Square secondSquare)
     {
         instance.firstSquare.ResetColor();
         instance.secondSquare.ResetColor();
@@ -187,11 +235,42 @@ public class GameManager : MonoBehaviour
         instance.secondSquare = null;
     }
 
+    void MatchThree()
+    {
+        instance.firstSquare.SetActive(false);
+        instance.secondSquare.SetActive(false);
+        instance.thirdSquare.ResetColor();
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+        instance.thirdSquare = null;
+        numberOfSquares += 2;
+        if (numberOfSquares == 0)
+        {
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            ResetBoard();
+        }
+        else if (numberOfSquares == 0 && roundCounter.roundNumber % 3 == 0 && roundCounter.roundNumber > 2)
+        {
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes();
+        }
+    }
+
+    void NoMatchThree(Square firstSquare, Square secondSquare, Square thirdSquare)
+    {
+
+        instance.firstSquare.ResetColor();
+        instance.secondSquare.ResetColor();
+        instance.thirdSquare.ResetColor();
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+        instance.thirdSquare = null;
+    }
+
     void ResetBoard()
     {
         if (numberOfSquares == 0)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
             ResetTimer();
             Destroy(gridHolder);
             InitGridHolder();
@@ -227,9 +306,9 @@ public class GameManager : MonoBehaviour
     /* Technologies, Unity. Unity - Scripting API: SceneManagement.SceneManager.activeSceneChanged. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager-activeSceneChanged.html. Accessed 23 Feb. 2025.
      * This is where I used the Unity Manual for loading the next scene
      */
-    void switchScenes()
+    void SwitchScenes()
     {
-        if (roundCounter.roundNumber % 3 == 0 /*&& roundCounter.roundNumber > 2*/) //test
+        if (roundCounter.roundNumber % 3 == 0 && roundCounter.roundNumber > 2)
         {
             Destroy(gridHolder);
             Debug.Log("Next Scene");
