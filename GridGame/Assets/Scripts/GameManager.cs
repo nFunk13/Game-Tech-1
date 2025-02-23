@@ -5,8 +5,15 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEditor.Sprites;
 using Unity.Collections.LowLevel.Unsafe;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+
 public class GameManager : MonoBehaviour
 {
+    /* Technologies, Unity. Unity - Scripting API: SceneManagement.SceneManager.activeSceneChanged. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager-activeSceneChanged.html. Accessed 23 Feb. 2025.
+     * I used the Unity Manual to remind myself what the header for managing scenes are (using UnityEngine.SceneManagement)
+     * and the LoadScene function.
+     */
 
     [HideInInspector] public GameObject gridHolder;
     public Square squarePrefab;
@@ -28,6 +35,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] int numberOfSquares = 0;
 
     private static GameManager instance;
+
+    [SerializeField] string nextScene;
 
     //An array that holds colors for squares
     public Color[] squareColorsArray;
@@ -120,10 +129,7 @@ public class GameManager : MonoBehaviour
     // Ask tutor about this
     private void Update()
     {
-        if (firstSquare != null)
-        {
-            firstSquare.ShowColor();
-        }
+        KeepFirstSquareColor();
     }
 
     void FirstTurn(Square square = null)
@@ -166,6 +172,7 @@ public class GameManager : MonoBehaviour
         instance.firstSquare = null;
         instance.secondSquare = null;
         numberOfSquares -= 2;
+        switchScenes();
     }
 
     void NoMatch(Square firstSquare, Square secondSquare)
@@ -202,6 +209,25 @@ public class GameManager : MonoBehaviour
         else if (roundCounter.roundNumber % 3 == 2)
         {
             timer.remainingTime = timer.timeLimitThree;
+        }
+    }
+
+    void KeepFirstSquareColor()
+    {
+        if (firstSquare != null)
+        {
+            firstSquare.ShowColor();
+        }
+    }
+
+    /* Technologies, Unity. Unity - Scripting API: SceneManagement.SceneManager.activeSceneChanged. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager-activeSceneChanged.html. Accessed 23 Feb. 2025.
+     * This is where I used the Unity Manual for loading the next scene
+     */
+    void switchScenes()
+    {
+        if (roundCounter.roundNumber % 3 == 1 && roundCounter.roundNumber > 2)
+        {
+            SceneManager.LoadScene(nextScene);
         }
     }
 
