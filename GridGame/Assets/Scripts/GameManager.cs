@@ -215,7 +215,7 @@ public class GameManager : MonoBehaviour
         instance.firstSquare = null;
         instance.secondSquare = null;
         numberOfSquares -= 2;
-        if (numberOfSquares == 0)
+        if (numberOfSquares == 0 && roundCounter.roundNumber % 3 != 0)
         {
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             ResetBoard();
@@ -308,12 +308,10 @@ public class GameManager : MonoBehaviour
      */
     void SwitchScenes()
     {
-        if (roundCounter.roundNumber % 3 == 0 && roundCounter.roundNumber > 2)
-        {
-            Destroy(gridHolder);
-            Debug.Log("Next Scene");
-            SceneManager.LoadScene(nextScene);
-        }
+
+        Destroy(gridHolder);
+        Debug.Log("Next Scene");
+        SceneManager.LoadScene(nextScene);
     }
 
 }
