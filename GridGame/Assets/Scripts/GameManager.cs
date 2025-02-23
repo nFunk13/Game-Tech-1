@@ -102,6 +102,10 @@ public class GameManager : MonoBehaviour
         {
             squareColorsList.Add(color);
             squareColorsList.Add(color);
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x6")
+            {
+                squareColorsList.Add(color);
+            }
         }
     }
 
@@ -225,8 +229,10 @@ public class GameManager : MonoBehaviour
      */
     void switchScenes()
     {
-        if (roundCounter.roundNumber % 3 == 1 && roundCounter.roundNumber > 2)
+        if (roundCounter.roundNumber % 3 == 0 /*&& roundCounter.roundNumber > 2*/)
         {
+            Destroy(gridHolder);
+            Debug.Log("Next Scene");
             SceneManager.LoadScene(nextScene);
         }
     }

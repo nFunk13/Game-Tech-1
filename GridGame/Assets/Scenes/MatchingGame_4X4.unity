@@ -1159,7 +1159,7 @@ MonoBehaviour:
   timer: {fileID: 280796028}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
-  nextScene: MatchingGame_4X6
+  nextScene: MatchingGame_4x6
   squareColorsArray:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0, b: 0.64433, a: 1}
