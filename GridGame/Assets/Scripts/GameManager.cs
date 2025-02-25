@@ -138,7 +138,7 @@ public class GameManager : MonoBehaviour
     // Ask tutor about this
     private void Update()
     {
-        KeepFirstSquareColor();
+       KeepColorVisible();
     }
 
     void FirstTurn(Square square = null)
@@ -295,11 +295,15 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void KeepFirstSquareColor()
+    void KeepColorVisible()
     {
         if (firstSquare != null)
         {
             firstSquare.ShowColor();
+        }
+        if (secondSquare != null)
+        {
+            secondSquare.ShowColor();
         }
     }
 
