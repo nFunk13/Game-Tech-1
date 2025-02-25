@@ -48,6 +48,7 @@ public class GameManager : MonoBehaviour
     private static GameManager instance;
 
     [SerializeField] string nextScene;
+    [SerializeField] string loseScene;
 
     //An array that holds colors for squares
     public Color[] squareColorsArray;
@@ -186,9 +187,7 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         KeepColorVisible();
-        Debug.Log(firstSquare);
-        Debug.Log(secondSquare);
-        Debug.Log(thirdSquare);
+        CheckTimer();
     }
 
     void FirstTurn(Square square = null)
@@ -546,6 +545,14 @@ public class GameManager : MonoBehaviour
         Destroy(gridHolder);
         Debug.Log("Next Scene");
         SceneManager.LoadScene(nextScene);
+    }
+
+    void CheckTimer()
+    {
+        if (timer.remainingTime <= 0)
+        {
+            SceneManager.LoadScene(loseScene);
+        }
     }
 
 }

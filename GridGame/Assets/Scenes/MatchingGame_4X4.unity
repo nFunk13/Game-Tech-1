@@ -1156,10 +1156,22 @@ MonoBehaviour:
   nameTF: {fileID: 157713989}
   rowTF: {fileID: 158600652}
   columnTF: {fileID: 1796731632}
+  firstSquare: {fileID: 0}
+  secondSquare: {fileID: 0}
+  thirdSquare: {fileID: 0}
+  fourthSquare: {fileID: 0}
+  fifthSquare: {fileID: 0}
+  firstColor: {r: 0, g: 0, b: 0, a: 0}
+  secondColor: {r: 0, g: 0, b: 0, a: 0}
+  thirdColor: {r: 0, g: 0, b: 0, a: 0}
+  fourthColor: {r: 0, g: 0, b: 0, a: 0}
+  fifthColor: {r: 0, g: 0, b: 0, a: 0}
   timer: {fileID: 280796028}
+  square: {fileID: 0}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
   nextScene: MatchingGame_4x6
+  loseScene: Lose_Scene
   squareColorsArray:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0, b: 0.64433, a: 1}
