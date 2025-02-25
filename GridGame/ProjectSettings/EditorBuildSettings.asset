@@ -14,4 +14,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MatchingGame_4x6.unity
     guid: 685bb7af9ffb2864fa2f44e941996713
+  - enabled: 1
+    path: Assets/Scenes/MatchingGame_4x8.unity
+    guid: 9956d96b7d3ffd04d8a9612343f4107b
+  - enabled: 1
+    path: Assets/Scenes/MatchingGame_5x8.unity
+    guid: a6f58d2b8668ed24c9ffbc808b2c42b7
   m_configObjects: {}
