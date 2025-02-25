@@ -25,11 +25,19 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI rowTF;
     public TextMeshProUGUI columnTF;
 
-    Square firstSquare;
-    Square secondSquare;
-    Square thirdSquare;
+    public Square firstSquare;
+    public Square secondSquare;
+    public Square thirdSquare;
+    public Square fourthSquare;
+
+    [SerializeField] Color firstColor;
+    [SerializeField] Color secondColor;
+    [SerializeField] Color thirdColor;
+    [SerializeField] Color fourthColor;
 
     public Timer timer;
+
+    public Square square;
 
     public RoundCounter roundCounter;
 
@@ -107,6 +115,11 @@ public class GameManager : MonoBehaviour
             {
                 squareColorsList.Add(color);
             }
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+            {
+                squareColorsList.Add(color);
+                squareColorsList.Add(color);
+            }
         }
     }
 
@@ -132,18 +145,33 @@ public class GameManager : MonoBehaviour
         {
             instance.ThirdTurn(square);
         }
+        else if (/*instance.thirdSquare == null && */SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+        {
+            if (instance.thirdSquare != null)
+            {
+                instance.FourthTurn(square);
+            }
+            else
+            {
+                instance.ThirdTurn(square);
+            }
+        }
     }
 
     // There is probably a much better way to get the firstSquare's hidden color to remain visible
     // Ask tutor about this
     private void Update()
     {
-       KeepColorVisible();
+        KeepColorVisible();
+        Debug.Log(firstSquare);
+        Debug.Log(secondSquare);
+        Debug.Log(thirdSquare);
     }
 
     void FirstTurn(Square square = null)
     {
         instance.firstSquare = square;
+        firstColor = square.hiddenColor;
         square.ShowColor();
     }
 
@@ -152,6 +180,7 @@ public class GameManager : MonoBehaviour
         if (instance.secondSquare == null)
         {
             instance.secondSquare = square;
+            secondColor = square.hiddenColor;
             square.ShowColor();
             if (SceneManager.GetActiveScene().name == "MatchingGame_4x4")
             {
@@ -165,6 +194,7 @@ public class GameManager : MonoBehaviour
         if (instance.thirdSquare == null)
         {
             instance.thirdSquare = square;
+            thirdColor = square.hiddenColor;
             square.ShowColor();
             if (SceneManager.GetActiveScene().name == "MatchingGame_4x6")
             {
@@ -173,11 +203,25 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void FourthTurn(Square square = null)
+    {
+        if (instance.fourthSquare == null)
+        {
+            instance.fourthSquare = square;
+            fourthColor = square.hiddenColor;
+            square.ShowColor();
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+            {
+                StartCoroutine(instance.CheckMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare));
+            }
+        }
+    }
+
     IEnumerator CheckMatchTwo(Square firstSquare, Square secondSquare)
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
-        if (firstSquare.hiddenColor == secondSquare.hiddenColor && firstSquare != secondSquare)
+        if (firstColor == secondColor && firstSquare != secondSquare)
         {
             MatchTwo();
             Debug.Log("Match");
@@ -193,17 +237,30 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
-        if (firstSquare.hiddenColor == secondSquare.hiddenColor && firstSquare != secondSquare)
+        if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare)
         {
-            if (secondSquare.hiddenColor == thirdSquare.hiddenColor && secondSquare != thirdSquare)
-            {
-                MatchThree();
-                Debug.Log("Match");
-            }
+            MatchThree();
+            Debug.Log("Match");
         }
         else
         {
             NoMatchThree(firstSquare, secondSquare, thirdSquare);
+            Debug.Log("NoMatch");
+        }
+    }
+
+    IEnumerator CheckMatchFour(Square firstSquare, Square secondSquare, Square thirdSquare, Square fourthSquare)
+    {
+        yield return new WaitForSeconds(1);
+        Debug.Log("CheckMatch");
+        if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare)
+        {
+            MatchFour();
+            Debug.Log("Match");
+        }
+        else
+        {
+            NoMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare);
             Debug.Log("NoMatch");
         }
     }
@@ -214,6 +271,8 @@ public class GameManager : MonoBehaviour
         instance.secondSquare.SetActive(false);
         instance.firstSquare = null;
         instance.secondSquare = null;
+        firstColor = Color.black;
+        secondColor = Color.black;
         numberOfSquares -= 2;
         if (numberOfSquares == 0 && roundCounter.roundNumber % 3 != 0)
         {
@@ -233,18 +292,23 @@ public class GameManager : MonoBehaviour
         instance.secondSquare.ResetColor();
         instance.firstSquare = null;
         instance.secondSquare = null;
+        firstColor = Color.black;
+        secondColor = Color.black;
     }
 
     void MatchThree()
     {
+        firstColor = Color.black;
+        secondColor = Color.black;
+        thirdColor = Color.black;
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
-        instance.thirdSquare.ResetColor();
+        instance.thirdSquare.SetActive(false);
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
-        numberOfSquares += 2;
-        if (numberOfSquares == 0)
+        numberOfSquares -= 3;
+        if (numberOfSquares == 0 && roundCounter.roundNumber % 3 != 0)
         {
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             ResetBoard();
@@ -258,13 +322,58 @@ public class GameManager : MonoBehaviour
 
     void NoMatchThree(Square firstSquare, Square secondSquare, Square thirdSquare)
     {
-
+        firstColor = Color.black;
+        secondColor = Color.black;
+        thirdColor = Color.black;
         instance.firstSquare.ResetColor();
         instance.secondSquare.ResetColor();
         instance.thirdSquare.ResetColor();
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
+    }
+
+    void MatchFour()
+    {
+        firstColor = Color.black;
+        secondColor = Color.black;
+        thirdColor = Color.black;
+        fourthColor = Color.black;
+        instance.firstSquare.SetActive(false);
+        instance.secondSquare.SetActive(false);
+        instance.thirdSquare.SetActive(false);
+        instance.fourthSquare.SetActive(false);
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+        instance.thirdSquare = null;
+        instance.fourthSquare = null;
+        numberOfSquares -= 4;
+        if (numberOfSquares == 0 && roundCounter.roundNumber % 3 != 0)
+        {
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            ResetBoard();
+        }
+        else if (numberOfSquares == 0 && roundCounter.roundNumber % 3 == 0 && roundCounter.roundNumber > 2)
+        {
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes();
+        }
+    }
+
+    void NoMatchFour(Square firstSquare, Square secondSquare, Square thirdSquare, Square fourthSquare)
+    {
+        firstColor = Color.black;
+        secondColor = Color.black;
+        thirdColor = Color.black;
+        fourthColor = Color.black;
+        instance.firstSquare.ResetColor();
+        instance.secondSquare.ResetColor();
+        instance.thirdSquare.ResetColor();
+        instance.fourthSquare.ResetColor();
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+        instance.thirdSquare = null;
+        instance.fourthSquare = null;
     }
 
     void ResetBoard()
@@ -304,6 +413,10 @@ public class GameManager : MonoBehaviour
         if (secondSquare != null)
         {
             secondSquare.ShowColor();
+        }
+        if (thirdSquare != null)
+        {
+            thirdSquare.ShowColor();
         }
     }
 
