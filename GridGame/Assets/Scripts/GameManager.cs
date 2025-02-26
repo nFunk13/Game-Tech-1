@@ -122,12 +122,12 @@ public class GameManager : MonoBehaviour
             {
                 squareColorsList.Add(color);
             }
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+            else if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
             {
                 squareColorsList.Add(color);
                 squareColorsList.Add(color);
             }
-            if (SceneManager.GetActiveScene().name == "MatchingGame_5x8")
+            else if (SceneManager.GetActiveScene().name == "MatchingGame_5x8")
             {
                 squareColorsList.Add(color);
                 squareColorsList.Add(color);
@@ -208,7 +208,12 @@ public class GameManager : MonoBehaviour
             instance.secondSquare = square;
             secondColor = square.hiddenColor;
             square.ShowColor();
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4")
+            if (firstSquare == instance.secondSquare)
+            {
+                instance.secondSquare = null;
+                secondColor = Color.black;
+            }
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" && instance.secondSquare != null)
             {
                 StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare));
             }
@@ -222,7 +227,12 @@ public class GameManager : MonoBehaviour
             instance.thirdSquare = square;
             thirdColor = square.hiddenColor;
             square.ShowColor();
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x6")
+            if (secondSquare == instance.thirdSquare)
+            {
+                instance.thirdSquare = null;
+                thirdColor = Color.black;
+            }
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x6" && instance.thirdSquare != null)
             {
                 StartCoroutine(instance.CheckMatchThree(firstSquare, secondSquare, thirdSquare));
             }
@@ -236,7 +246,12 @@ public class GameManager : MonoBehaviour
             instance.fourthSquare = square;
             fourthColor = square.hiddenColor;
             square.ShowColor();
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+            if (thirdSquare == instance.fourthSquare)
+            {
+                instance.fourthSquare = null;
+                fourthColor = Color.black;
+            }
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x8" && instance.fourthSquare != null)
             {
                 StartCoroutine(instance.CheckMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare));
             }
@@ -250,7 +265,12 @@ public class GameManager : MonoBehaviour
             instance.fifthSquare = square;
             fifthColor = square.hiddenColor;
             square.ShowColor();
-            if (SceneManager.GetActiveScene().name == "MatchingGame_5x8")
+            if (fourthSquare == instance.fifthSquare)
+            {
+                instance.fifthSquare = null;
+                fifthColor = Color.black;
+            }
+            if (SceneManager.GetActiveScene().name == "MatchingGame_5x8" && instance.fifthSquare != null)
             {
                 StartCoroutine(instance.CheckMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare));
             }
