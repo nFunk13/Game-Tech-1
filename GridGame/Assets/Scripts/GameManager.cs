@@ -263,15 +263,13 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare)
         {
-            source.clip = matchSound;
-            source.Play();
+            PlayMatchSoundEffect();
             MatchTwo();
             Debug.Log("Match");
         }
         else
         {
-            source.clip = noMatchSound;
-            source.Play();
+            PlayNoMatchSoundEffect();
             NoMatchTwo(firstSquare, secondSquare);
             Debug.Log("NoMatch");
         }
@@ -286,11 +284,13 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare)
         {
+            PlayMatchSoundEffect();
             MatchThree();
             Debug.Log("Match");
         }
         else
         {
+            PlayNoMatchSoundEffect();
             NoMatchThree(firstSquare, secondSquare, thirdSquare);
             Debug.Log("NoMatch");
         }
@@ -306,11 +306,13 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare)
         {
+            PlayMatchSoundEffect();
             MatchFour();
             Debug.Log("Match");
         }
         else
         {
+            PlayNoMatchSoundEffect();
             NoMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare);
             Debug.Log("NoMatch");
         }
@@ -320,13 +322,15 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
-        if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare)
+        if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare && fourthColor == fifthColor && fourthSquare != fifthSquare)
         {
+            PlayMatchSoundEffect();
             MatchFive();
             Debug.Log("Match");
         }
         else
         {
+            PlayNoMatchSoundEffect();
             NoMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare);
             Debug.Log("NoMatch");
         }
@@ -563,6 +567,18 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene(loseScene);
         }
+    }
+
+    void PlayMatchSoundEffect()
+    {
+        source.clip = matchSound;
+        source.Play();
+    }
+
+    void PlayNoMatchSoundEffect()
+    {
+        source.clip = noMatchSound;
+        source.Play();
     }
 
 }
