@@ -145,3 +145,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridPosition: {x: 0, y: 0}
   mouseOverMaterial: {fileID: 2100000, guid: 93e570def9b57014fb3307ae46056df8, type: 2}
+  hiddenColor: {r: 0, g: 0, b: 0, a: 0}
+  isActive: 0

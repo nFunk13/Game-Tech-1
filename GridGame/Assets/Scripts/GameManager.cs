@@ -37,6 +37,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] Color fourthColor;
     [SerializeField] Color fifthColor;
 
+    public AudioSource source;
+    public AudioClip matchSound;
+    public AudioClip noMatchSound;
+
     public Timer timer;
 
     public Square square;
@@ -259,11 +263,15 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare)
         {
+            source.clip = matchSound;
+            source.Play();
             MatchTwo();
             Debug.Log("Match");
         }
         else
         {
+            source.clip = noMatchSound;
+            source.Play();
             NoMatchTwo(firstSquare, secondSquare);
             Debug.Log("NoMatch");
         }
@@ -326,6 +334,8 @@ public class GameManager : MonoBehaviour
 
     void MatchTwo()
     {
+        //source.clip = matchSound;
+        //source.Play();
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
         instance.firstSquare = null;
