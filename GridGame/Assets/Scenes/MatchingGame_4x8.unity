@@ -657,7 +657,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
   remainingTime: 0
-  timeLimitOne: 90
+  timeLimitOne: 5
   timeLimitTwo: 75
   timeLimitThree: 60
 --- !u!1 &389752852
@@ -1175,7 +1175,7 @@ MonoBehaviour:
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
   nextScene: MatchingGame_5x8
-  loseScene: 
+  loseScene: Lose_Scene
   squareColorsArray:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0, b: 0.64433, a: 1}
