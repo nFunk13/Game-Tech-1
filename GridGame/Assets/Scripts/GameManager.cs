@@ -7,6 +7,7 @@ using UnityEditor.Sprites;
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -54,6 +55,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] string nextScene;
     [SerializeField] string loseScene;
 
+    private PlayerInput playerInput;
+
+    private InputAction touchPressAction;
+
     //An array that holds colors for squares
     public Color[] squareColorsArray;
 
@@ -63,6 +68,13 @@ public class GameManager : MonoBehaviour
     //public GameObject player;
 
     // Start is called before the first frame update
+
+    private void Awake()
+    {
+        playerInput = GetComponent<PlayerInput>();
+        touchPressAction = playerInput.actions["TouchPress"];
+    }
+
     void Start()
     {
         InitGridHolder();
@@ -70,6 +82,24 @@ public class GameManager : MonoBehaviour
         BuildGrid();
         instance = this; //the key to creating a singleton
 
+    }
+
+    private void OnEnable()
+    {
+        touchPressAction.performed += TouchPressed;
+    }
+
+    private void TouchPressed(InputAction.CallbackContext context)
+    {
+        float value = context.ReadValue<float>();
+        Debug.Log(value);
+
+        OnDown();
+    }
+
+    private void OnDisable()
+    {
+        touchPressAction.performed -= TouchPressed;
     }
 
     void InitGridHolder()
@@ -190,8 +220,6 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(Screen.width);
-        Debug.Log(Screen.height);
         KeepColorVisible();
         CheckTimer();
     }
