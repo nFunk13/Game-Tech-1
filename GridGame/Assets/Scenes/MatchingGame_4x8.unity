@@ -657,7 +657,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
   remainingTime: 0
-  timeLimitOne: 90
+  timeLimitOne: 5
   timeLimitTwo: 75
   timeLimitThree: 60
 --- !u!1 &389752852

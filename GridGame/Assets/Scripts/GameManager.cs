@@ -106,9 +106,7 @@ public class GameManager : MonoBehaviour
     {
         gridHolder = new GameObject();
         gridHolder.name = "Grid_Holder";
-        float changeXValue = (cols / 2) - 2.5f;
-        float changeYValue = (rows / 2f) - 0.5f;
-        gridHolder.transform.position = new Vector2(startX - changeXValue, startY - changeYValue);
+        gridHolder.transform.position = new Vector2(startX, startY);
     }
 
     public static void UpdateUI(Square square = null)
@@ -218,6 +216,8 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // There is probably a much better way to get the firstSquare's hidden color to remain visible
+    // Ask tutor about this
     private void Update()
     {
         KeepColorVisible();

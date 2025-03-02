@@ -1172,7 +1172,7 @@ MonoBehaviour:
   matchSound: {fileID: 8300000, guid: b35d666eb4a1a4848a96fa87b8dfc44d, type: 3}
   noMatchSound: {fileID: 8300000, guid: 249247999d37652409937b5be2b7aff5, type: 3}
   timer: {fileID: 280796028}
-  square: {fileID: 3708562408821647677, guid: d740e36340848ec45a77f2eee46e2831, type: 3}
+  square: {fileID: 0}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
   nextScene: MatchingGame_4x6
