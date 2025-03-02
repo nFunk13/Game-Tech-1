@@ -66,6 +66,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] string loseScene;
 
     private PlayerInput playerInput;
+    private InputAction touchPositionAction;
 
     private InputAction touchPressAction;
 
@@ -85,7 +86,8 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
-        touchPressAction = playerInput.actions.FindAction("TouchPress");
+        touchPressAction = playerInput.actions["TouchPress"];
+        touchPositionAction = playerInput.actions["TouchPosition"];
     }
 
     void Start()
@@ -106,9 +108,10 @@ public class GameManager : MonoBehaviour
     private void TouchPressed(InputAction.CallbackContext context)
     {
         float value = context.ReadValue<float>();
+        Vector2 position = touchPositionAction.ReadValue<Vector2>();
         if (value > 0)
         {
-            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(position), Vector2.zero);
             if (hit)
             {
                 for (int i = 0; i < squareLocation.Count; i++)
