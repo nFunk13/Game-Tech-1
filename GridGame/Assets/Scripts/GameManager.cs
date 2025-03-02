@@ -12,8 +12,17 @@ using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
 {
     /* Technologies, Unity. Unity - Scripting API: SceneManagement.SceneManager.activeSceneChanged. https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager-activeSceneChanged.html. Accessed 23 Feb. 2025.
-     * I used the Unity Manual to remind myself what the header for managing scenes are (using UnityEngine.SceneManagement)
-     * and the LoadScene function.
+     * I used the Unity Manual to remind myself what the header for managing scenes are (using UnityEngine.SceneManagement) and the LoadScene function.
+     * 
+     * How to Use TOUCH with the NEW Input System in Unity. Directed by samyam, 2022. YouTube, https://www.youtube.com/watch?v=4MOOitENQVg. Accessed 2 March 2025.
+     * I used this video to get an understanding of the new input system for unity. I implemented some of the touch menchanics they used in there demostration
+     * 
+     * Let’s Create: A Sliding Puzzle Game in Unity. Directed by Firnox, 2022. YouTube, https://www.youtube.com/watch?v=IgBjJ-bexeo.
+     * I used this video to learn how to get the the entirety of a a game object (square for this game) using RaycastHit2D and created an list of squares that
+     * is iterated through once hit and compares it to the hit square and puts that square into the OnDown function.
+     * 
+     * I had Caleb, a Game Design tutor, help me with the new input system. He suggested I watch a video of a sliding puzzle game to learn how to get the
+     * entirety of a square when touched.
      */
 
     [HideInInspector] public GameObject gridHolder;
@@ -26,11 +35,12 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI rowTF;
     public TextMeshProUGUI columnTF;
 
-    public Square firstSquare;
-    public Square secondSquare;
-    public Square thirdSquare;
-    public Square fourthSquare;
-    public Square fifthSquare;
+    /*public*/ Square firstSquare;
+    /*public*/ Square secondSquare;
+    /*public*/ Square thirdSquare;
+    /*public*/ Square fourthSquare;
+    /*public*/ Square fifthSquare;
+    
 
     [SerializeField] Color firstColor;
     [SerializeField] Color secondColor;
@@ -62,13 +72,16 @@ public class GameManager : MonoBehaviour
     //An array that holds colors for squares
     public Color[] squareColorsArray;
 
+    public Square selectedSquare;
+
     //A list to randomize and assign colors 
     public List<Color> squareColorsList = new List<Color>();
 
-    //public GameObject player;
+    // A list for the squares to be stored in
+    public List<Square> squareLocation;
 
-    // Start is called before the first frame update
 
+    // Lines 85 through 89, lines 100 through 108, and lines 126 through 129 were created based on the samyam's video on the new unity touch system
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -77,25 +90,36 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        squareLocation = new List<Square>();
         InitGridHolder();
         ColorsArrayToList();
         BuildGrid();
         instance = this; //the key to creating a singleton
     }
-
     
     private void OnEnable()
     {
         touchPressAction.performed += TouchPressed;
     }
 
+    //lines 109 through 123 were created with the help of the vide from Firnox and his sliding puzzle game
     private void TouchPressed(InputAction.CallbackContext context)
     {
         float value = context.ReadValue<float>();
-        Debug.Log(value);
         if (value > 0)
         {
-            OnDown();
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
+            if (hit)
+            {
+                for (int i = 0; i < squareLocation.Count; i++)
+                {
+                    if (squareLocation[i].transform == hit.transform)
+                    {
+                        OnDown(squareLocation[i]);
+                        break;
+                    }
+                }
+            }
         }
     }
 
@@ -141,6 +165,7 @@ public class GameManager : MonoBehaviour
                 square.gridPosition = new Vector2Int(i, j);
                 square.hiddenColor = GetRandomColor();
                 numberOfSquares++;
+                squareLocation.Add(square);
             }
         }
     }
