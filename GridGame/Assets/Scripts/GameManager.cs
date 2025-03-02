@@ -55,9 +55,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] string nextScene;
     [SerializeField] string loseScene;
 
-    private PlayerInput playerInput;
+    //private PlayerInput playerInput;
 
-    private InputAction touchPressAction;
+    //private InputAction touchPressAction;
 
     //An array that holds colors for squares
     public Color[] squareColorsArray;
@@ -71,8 +71,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        playerInput = GetComponent<PlayerInput>();
-        touchPressAction = playerInput.actions["TouchPress"];
+        //playerInput = GetComponent<PlayerInput>();
+        //touchPressAction = playerInput.actions["TouchPress"];
     }
 
     void Start()
@@ -81,9 +81,9 @@ public class GameManager : MonoBehaviour
         ColorsArrayToList();
         BuildGrid();
         instance = this; //the key to creating a singleton
-
     }
 
+    /*
     private void OnEnable()
     {
         touchPressAction.performed += TouchPressed;
@@ -100,7 +100,7 @@ public class GameManager : MonoBehaviour
     private void OnDisable()
     {
         touchPressAction.performed -= TouchPressed;
-    }
+    } */
 
     void InitGridHolder()
     {
