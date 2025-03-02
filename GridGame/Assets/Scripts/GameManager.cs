@@ -55,9 +55,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] string nextScene;
     [SerializeField] string loseScene;
 
-    //private PlayerInput playerInput;
+    private PlayerInput playerInput;
 
-    //private InputAction touchPressAction;
+    private InputAction touchPressAction;
 
     //An array that holds colors for squares
     public Color[] squareColorsArray;
@@ -71,8 +71,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        //playerInput = GetComponent<PlayerInput>();
-        //touchPressAction = playerInput.actions["TouchPress"];
+        playerInput = GetComponent<PlayerInput>();
+        touchPressAction = playerInput.actions.FindAction("TouchPress");
     }
 
     void Start()
@@ -83,7 +83,7 @@ public class GameManager : MonoBehaviour
         instance = this; //the key to creating a singleton
     }
 
-    /*
+    
     private void OnEnable()
     {
         touchPressAction.performed += TouchPressed;
@@ -93,20 +93,24 @@ public class GameManager : MonoBehaviour
     {
         float value = context.ReadValue<float>();
         Debug.Log(value);
-
-        OnDown();
+        if (value > 0)
+        {
+            OnDown();
+        }
     }
 
     private void OnDisable()
     {
         touchPressAction.performed -= TouchPressed;
-    } */
+    }
 
     void InitGridHolder()
     {
         gridHolder = new GameObject();
         gridHolder.name = "Grid_Holder";
-        gridHolder.transform.position = new Vector2(startX, startY);
+        float changeXValue = (cols / 2) - 2.5f;
+        float changeYValue = (rows / 2f) - 0.5f;
+        gridHolder.transform.position = new Vector2(startX - changeXValue, startY - changeYValue);
     }
 
     public static void UpdateUI(Square square = null)
@@ -216,21 +220,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // There is probably a much better way to get the firstSquare's hidden color to remain visible
-    // Ask tutor about this
     private void Update()
     {
         KeepColorVisible();
         CheckTimer();
     }
 
+    // square is not equal to an object in the new system
     void FirstTurn(Square square = null)
     {
         instance.firstSquare = square;
-        firstColor = square.hiddenColor;
+        firstColor = square.hiddenColor; // Error occurs here
         square.ShowColor();
     }
 
+    // square is not equal to an object in the new system
     void SecondTurn(Square square = null)
     {
         if (instance.secondSquare == null)
