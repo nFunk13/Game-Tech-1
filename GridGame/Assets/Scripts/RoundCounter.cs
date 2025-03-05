@@ -8,11 +8,11 @@ public class RoundCounter : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI roundNumberText;
 
-    public int roundNumber = 2;
+    public int roundNumber = 0;
 
     // Update is called once per frame
     void Update()
     {
-        roundNumberText.text = roundNumber.ToString();
+        roundNumberText.text = (roundNumber + 1).ToString();
     }
 }

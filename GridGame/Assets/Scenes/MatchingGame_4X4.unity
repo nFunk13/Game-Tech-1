@@ -642,7 +642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   roundNumberText: {fileID: 1116133940}
-  roundNumber: 3
+  roundNumber: 1
 --- !u!114 &280796028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -657,9 +657,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
   remainingTime: 0
-  timeLimitOne: 60
-  timeLimitTwo: 50
-  timeLimitThree: 40
+  timeLimitOne: 70
+  timeLimitTwo: 60
+  timeLimitThree: 50
 --- !u!1 &389752852
 GameObject:
   m_ObjectHideFlags: 0
@@ -1167,7 +1167,6 @@ MonoBehaviour:
   matchSound: {fileID: 8300000, guid: b35d666eb4a1a4848a96fa87b8dfc44d, type: 3}
   noMatchSound: {fileID: 8300000, guid: 249247999d37652409937b5be2b7aff5, type: 3}
   timer: {fileID: 280796028}
-  square: {fileID: 0}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
   nextScene: MatchingGame_4x6
