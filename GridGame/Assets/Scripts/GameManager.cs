@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
 
     public Timer timer;
 
-    public Square square;
+    Square square;
 
     public RoundCounter roundCounter;
 
@@ -69,6 +69,9 @@ public class GameManager : MonoBehaviour
 
     private InputAction touchPressAction;
 
+    [SerializeField] GameObject matchAnimation;
+    [SerializeField] GameObject noMatchAnimation;
+
     //An array that holds colors for squares
     public Color[] squareColorsArray;
 
@@ -80,6 +83,8 @@ public class GameManager : MonoBehaviour
     // A list for the squares to be stored in
     public List<Square> squareLocation;
 
+    float X_POS_ANIMATION = -7.5f;
+    float Y_POS_ANIMATION = 3.0f;
 
     // Lines 85 through 89, lines 100 through 108, and lines 126 through 129 were created based on the samyam's video on the new unity touch system
     private void Awake()
@@ -338,18 +343,32 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void CreateCheckMark()
+    {
+        Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION);
+        Instantiate(matchAnimation, position, Quaternion.identity);
+    }
+
+    void CreateXMark()
+    {
+        Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION);
+        Instantiate(noMatchAnimation, position, Quaternion.identity);
+    }
+
     IEnumerator CheckMatchTwo(Square firstSquare, Square secondSquare)
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare)
         {
+            CreateCheckMark();
             PlayMatchSoundEffect();
             MatchTwo();
             Debug.Log("Match");
         }
         else
         {
+            CreateXMark();
             PlayNoMatchSoundEffect();
             NoMatchTwo(firstSquare, secondSquare);
             Debug.Log("NoMatch");
@@ -365,12 +384,14 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare)
         {
+            CreateCheckMark();
             PlayMatchSoundEffect();
             MatchThree();
             Debug.Log("Match");
         }
         else
         {
+            CreateXMark();
             PlayNoMatchSoundEffect();
             NoMatchThree(firstSquare, secondSquare, thirdSquare);
             Debug.Log("NoMatch");
@@ -387,12 +408,14 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare)
         {
+            CreateCheckMark();
             PlayMatchSoundEffect();
             MatchFour();
             Debug.Log("Match");
         }
         else
         {
+            CreateXMark();
             PlayNoMatchSoundEffect();
             NoMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare);
             Debug.Log("NoMatch");
@@ -405,12 +428,14 @@ public class GameManager : MonoBehaviour
         Debug.Log("CheckMatch");
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare && fourthColor == fifthColor && fourthSquare != fifthSquare)
         {
+            CreateCheckMark();
             PlayMatchSoundEffect();
             MatchFive();
             Debug.Log("Match");
         }
         else
         {
+            CreateXMark();
             PlayNoMatchSoundEffect();
             NoMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare);
             Debug.Log("NoMatch");

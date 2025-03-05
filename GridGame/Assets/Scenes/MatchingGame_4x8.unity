@@ -657,7 +657,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
   remainingTime: 0
-  timeLimitOne: 5
+  timeLimitOne: 90
   timeLimitTwo: 75
   timeLimitThree: 60
 --- !u!1 &389752852
@@ -1129,6 +1129,7 @@ GameObject:
   - component: {fileID: 794172393}
   - component: {fileID: 794172392}
   - component: {fileID: 794172394}
+  - component: {fileID: 794172395}
   m_Layer: 0
   m_Name: Game_Manager
   m_TagString: Untagged
@@ -1157,11 +1158,6 @@ MonoBehaviour:
   nameTF: {fileID: 157713989}
   rowTF: {fileID: 158600652}
   columnTF: {fileID: 1796731632}
-  firstSquare: {fileID: 0}
-  secondSquare: {fileID: 0}
-  thirdSquare: {fileID: 0}
-  fourthSquare: {fileID: 0}
-  fifthSquare: {fileID: 0}
   firstColor: {r: 0, g: 0, b: 0, a: 0}
   secondColor: {r: 0, g: 0, b: 0, a: 0}
   thirdColor: {r: 0, g: 0, b: 0, a: 0}
@@ -1171,11 +1167,12 @@ MonoBehaviour:
   matchSound: {fileID: 8300000, guid: b35d666eb4a1a4848a96fa87b8dfc44d, type: 3}
   noMatchSound: {fileID: 8300000, guid: 249247999d37652409937b5be2b7aff5, type: 3}
   timer: {fileID: 280796028}
-  square: {fileID: 0}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
   nextScene: MatchingGame_5x8
   loseScene: Lose_Scene
+  matchAnimation: {fileID: 5597469882490409874, guid: d5fbb2cb0b426784288fc47a93807d00, type: 3}
+  noMatchAnimation: {fileID: 8744308396805576615, guid: 34904fa8f147d2c49a9c90c5c4ed116b, type: 3}
   squareColorsArray:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0, b: 0.64433, a: 1}
@@ -1185,7 +1182,9 @@ MonoBehaviour:
   - {r: 0, g: 1, b: 0.17926908, a: 1}
   - {r: 0, g: 0.4339623, b: 0.031770173, a: 1}
   - {r: 0.9907572, g: 1, b: 0, a: 1}
+  selectedSquare: {fileID: 0}
   squareColorsList: []
+  squareLocation: []
 --- !u!4 &794172393
 Transform:
   m_ObjectHideFlags: 0
@@ -1297,6 +1296,36 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &794172395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794172391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 273f2ab6094cf1541ad53b4fab870751, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Touch
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &987242871
 GameObject:
   m_ObjectHideFlags: 0
