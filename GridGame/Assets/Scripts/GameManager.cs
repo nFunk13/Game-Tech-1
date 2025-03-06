@@ -290,7 +290,7 @@ public class GameManager : MonoBehaviour
                 instance.secondSquare = null;
                 secondColor = Color.black;
             }
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" && instance.secondSquare != null)
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" || SceneManager.GetActiveScene().name == "MatchingGame_4X4" && instance.secondSquare != null)
             {
                 StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare));
             }
