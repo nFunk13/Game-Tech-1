@@ -377,7 +377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80b24f27b31d9264fbae440a63ca0a34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nextScene: MatchingGame_4x4
+  nextScene: MatchingGame_Tutorial
 --- !u!114 &440850960
 MonoBehaviour:
   m_ObjectHideFlags: 0

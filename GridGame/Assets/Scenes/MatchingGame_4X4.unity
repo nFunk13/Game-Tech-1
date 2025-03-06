@@ -1032,7 +1032,7 @@ MonoBehaviour:
   timer: {fileID: 280796028}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
-  nextScene: MatchingGame_4x6
+  nextScene: MatchingGame_4x4
   loseScene: Lose_Scene
   matchAnimation: {fileID: 5597469882490409874, guid: d5fbb2cb0b426784288fc47a93807d00, type: 3}
   noMatchAnimation: {fileID: 8744308396805576615, guid: 34904fa8f147d2c49a9c90c5c4ed116b, type: 3}

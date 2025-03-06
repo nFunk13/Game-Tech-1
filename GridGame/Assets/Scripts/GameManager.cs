@@ -290,7 +290,7 @@ public class GameManager : MonoBehaviour
                 instance.secondSquare = null;
                 secondColor = Color.black;
             }
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" || SceneManager.GetActiveScene().name == "MatchingGame_4X4" && instance.secondSquare != null)
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" || SceneManager.GetActiveScene().name == "MatchingGame_4X4" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && instance.secondSquare != null)
             {
                 StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare));
             }
@@ -464,6 +464,10 @@ public class GameManager : MonoBehaviour
         firstColor = Color.black;
         secondColor = Color.black;
         numberOfSquares -= 2;
+        if (SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && numberOfSquares == 0)
+        {
+            SwitchScenes();
+        }
         if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 != 0)
         {
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
