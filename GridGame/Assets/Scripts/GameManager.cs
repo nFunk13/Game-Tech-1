@@ -116,21 +116,21 @@ public class GameManager : MonoBehaviour
     //lines 109 through 123 were created with the help of the vide from Firnox and his sliding puzzle game
     private void TouchPressed(InputAction.CallbackContext context)
     {
-        float value = context.ReadValue<float>();
-        Vector2 position = touchPositionAction.ReadValue<Vector2>();
-        if (value > 0)
+        float value = context.ReadValue<float>(); //Changes the value when the button is pressed
+        Vector2 position = touchPositionAction.ReadValue<Vector2>(); // Takes the position of what is clicked
+        if (value > 0) // Checks if the screen has been clicked or pressed
         {
-            Vector3 testPos = Camera.main.ScreenToWorldPoint(position);
+            Vector3 testPos = Camera.main.ScreenToWorldPoint(position); // Creates a position in the worldview based on position
             testPos.z = 1;
-            RaycastHit2D hit = Physics2D.Raycast(testPos, Vector3.zero);
+            RaycastHit2D hit = Physics2D.Raycast(testPos, Vector3.zero); // Sets hit to equal that of where ever the screen has been clicked or touched
             Debug.Log(Camera.main.ScreenToWorldPoint(position));
-            if (hit)
+            if (hit) // Checks if a square has been hit
             {
                 for (int i = 0; i < squareLocation.Count; i++)
                 {
                     if (squareLocation[i].transform == hit.transform)
                     {
-                        OnDown(squareLocation[i]);
+                        OnDown(squareLocation[i]); // Calls OnDown based on the touched square
                         break;
                     }
                 }
