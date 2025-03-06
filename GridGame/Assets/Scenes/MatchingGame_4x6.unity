@@ -642,7 +642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   roundNumberText: {fileID: 1116133940}
-  roundNumber: 1
+  roundNumber: 2
 --- !u!114 &280796028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -657,9 +657,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
   remainingTime: 0
-  timeLimitOne: 90
-  timeLimitTwo: 75
-  timeLimitThree: 60
+  timeLimitOne: 130
+  timeLimitTwo: 120
+  timeLimitThree: 110
 --- !u!1 &389752852
 GameObject:
   m_ObjectHideFlags: 0

@@ -657,9 +657,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 1632180225}
   remainingTime: 0
-  timeLimitOne: 90
-  timeLimitTwo: 75
-  timeLimitThree: 60
+  timeLimitOne: 190
+  timeLimitTwo: 180
+  timeLimitThree: 170
 --- !u!1 &389752852
 GameObject:
   m_ObjectHideFlags: 0

@@ -493,7 +493,7 @@ public class GameManager : MonoBehaviour
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             ResetBoard();
         }
-        else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && roundCounter.roundNumber > 2)
+        else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             SwitchScenes();
@@ -533,7 +533,7 @@ public class GameManager : MonoBehaviour
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             ResetBoard();
         }
-        else if (numberOfSquares == 0 && roundCounter.roundNumber % 3 == 0 && roundCounter.roundNumber > 2)
+        else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             SwitchScenes();
@@ -579,7 +579,7 @@ public class GameManager : MonoBehaviour
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             ResetBoard();
         }
-        else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && roundCounter.roundNumber > 2)
+        else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
             roundCounter.roundNumber = roundCounter.roundNumber + 1;
             SwitchScenes();
