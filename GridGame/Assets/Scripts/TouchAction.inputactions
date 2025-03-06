@@ -18,7 +18,7 @@
                     "name": "TouchPosition",
                     "type": "Value",
                     "id": "a78b886d-fa81-427f-a8e5-05b7b3a4c99c",
-                    "expectedControlType": "Vector2",
+                    "expectedControlType": "Vector3",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -51,6 +51,17 @@
                     "name": "",
                     "id": "46824059-cd4a-451d-929f-64fdef469efc",
                     "path": "<Touchscreen>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TouchPosition",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "27de387c-4cd8-4a60-8fbe-af92ba2258fd",
+                    "path": "<Mouse>/position",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

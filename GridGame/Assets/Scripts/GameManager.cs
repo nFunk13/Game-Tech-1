@@ -66,8 +66,10 @@ public class GameManager : MonoBehaviour
 
     private PlayerInput playerInput;
     private InputAction touchPositionAction;
+    private InputAction mousePositionAction;
 
     private InputAction touchPressAction;
+    private InputAction mousePressAction;
 
     [SerializeField] GameObject matchAnimation;
     [SerializeField] GameObject noMatchAnimation;
@@ -92,6 +94,8 @@ public class GameManager : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         touchPressAction = playerInput.actions["TouchPress"];
         touchPositionAction = playerInput.actions["TouchPosition"];
+        mousePressAction = playerInput.actions["TouchPress"];
+        mousePositionAction = playerInput.actions["TouchPosition"];
     }
 
     void Start()
@@ -106,6 +110,7 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         touchPressAction.performed += TouchPressed;
+        mousePressAction.performed += TouchPressed;
     }
 
     //lines 109 through 123 were created with the help of the vide from Firnox and his sliding puzzle game
@@ -115,7 +120,10 @@ public class GameManager : MonoBehaviour
         Vector2 position = touchPositionAction.ReadValue<Vector2>();
         if (value > 0)
         {
-            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(position), Vector2.zero);
+            Vector3 testPos = Camera.main.ScreenToWorldPoint(position);
+            testPos.z = 1;
+            RaycastHit2D hit = Physics2D.Raycast(testPos, Vector3.zero);
+            Debug.Log(Camera.main.ScreenToWorldPoint(position));
             if (hit)
             {
                 for (int i = 0; i < squareLocation.Count; i++)
@@ -255,6 +263,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        Vector2 position = touchPositionAction.ReadValue<Vector2>();
+        Debug.Log(position);
         KeepColorVisible();
         CheckTimer();
     }
