@@ -24,46 +24,51 @@ public class GameManager : MonoBehaviour
      * entirety of a square when touched.
      */
 
-    [HideInInspector] public GameObject gridHolder;
-    public Square squarePrefab;
-    public float startX = 0, startY = 0;
-    public int rows, cols;
-    readonly float SPACER = 0.1f;
+    [HideInInspector] public GameObject gridHolder; // Creates a GameObject that holds the squares
+    public Square squarePrefab; // Creates a Square object that holds the square prefab
+    public float startX = 0, startY = 0; // Creating the start position for the grid holder
+    public int rows, cols; // initalizing rows and columns as floats
+    readonly float SPACER = 0.1f; // setting a spacer between each square to 0.1
 
+    // creating text meshes for the name row and column for the UI
     public TextMeshProUGUI nameTF;
     public TextMeshProUGUI rowTF;
     public TextMeshProUGUI columnTF;
 
-    /*public*/ Square firstSquare;
-    /*public*/ Square secondSquare;
-    /*public*/ Square thirdSquare;
-    /*public*/ Square fourthSquare;
-    /*public*/ Square fifthSquare;
+    //Creating a square objects for the different squares that is used to check what square has been clicked
+    Square firstSquare;
+    Square secondSquare;
+    Square thirdSquare;
+    Square fourthSquare;
+    Square fifthSquare;
     
-
+    // Creating color variables that store the hidden color of the selected square
     [SerializeField] Color firstColor;
     [SerializeField] Color secondColor;
     [SerializeField] Color thirdColor;
     [SerializeField] Color fourthColor;
     [SerializeField] Color fifthColor;
 
+    // Creating Audio Source and clips that stores sound effects to be played
     public AudioSource source;
     public AudioClip matchSound;
     public AudioClip noMatchSound;
 
-    public Timer timer;
+    public Timer timer; // Creating a Timer variable that allows access to the Timer script
 
-    Square square;
+    Square square; // Creating a Square variable that allows access to the Square script
 
-    public RoundCounter roundCounter;
+    public RoundCounter roundCounter; // Creating a RoundCounter variable that allows access to the RoundCounter script
 
-    [SerializeField] int numberOfSquares = 0;
+    [SerializeField] int numberOfSquares = 0; // A int variable that will count the number of squares created
 
-    private static GameManager instance;
+    private static GameManager instance; // creating an instance of GameManager
 
+    // Creating fields that lead to the next scene or the lose scene
     [SerializeField] string nextScene;
     [SerializeField] string loseScene;
 
+    // Creating variables for the new input system
     private PlayerInput playerInput;
     private InputAction touchPositionAction;
     private InputAction mousePositionAction;
@@ -71,6 +76,7 @@ public class GameManager : MonoBehaviour
     private InputAction touchPressAction;
     private InputAction mousePressAction;
 
+    // Creating a field for the match and no match animations
     [SerializeField] GameObject matchAnimation;
     [SerializeField] GameObject noMatchAnimation;
 
@@ -85,10 +91,11 @@ public class GameManager : MonoBehaviour
     // A list for the squares to be stored in
     public List<Square> squareLocation;
 
+    // constant variables that sets the x and y position for the animations
     float X_POS_ANIMATION = -7.5f;
     float Y_POS_ANIMATION = 3.0f;
 
-    // Lines 85 through 89, lines 100 through 108, and lines 126 through 129 were created based on the samyam's video on the new unity touch system
+    // Awake, OnEnable, TouchPressed, and OnDisabled were created based on the samyam's video on the new unity touch system
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -100,20 +107,18 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        //squareLocation = new List<Square>();
-        InitGridHolder();
-        ColorsArrayToList();
-        BuildGrid();
+        InitGridHolder(); // Calls InitGridHolder function
+        ColorsArrayToList(); // Calls ColorsArrayToList function
+        BuildGrid(); // Calls BuildGrid function
         instance = this; //the key to creating a singleton
     }
     
     private void OnEnable()
     {
-        touchPressAction.performed += TouchPressed;
-        mousePressAction.performed += TouchPressed;
+        touchPressAction.performed += TouchPressed; // Adding touchPressed to touchPressAction when the action is performed
+        mousePressAction.performed += TouchPressed; // Adding touchPressed to MousePressAction when the action is performed
     }
 
-    //lines 109 through 123 were created with the help of the vide from Firnox and his sliding puzzle game
     private void TouchPressed(InputAction.CallbackContext context)
     {
         float value = context.ReadValue<float>(); //Changes the value when the button is pressed
@@ -140,48 +145,49 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
-        touchPressAction.performed -= TouchPressed;
+        touchPressAction.performed -= TouchPressed; // Removing TouchPressed from touchPressedAction once the action finishes
+        mousePressAction.performed -= TouchPressed; // Removing TouchPressed from mousehPressedAction once the action finishes
     }
 
     void InitGridHolder()
     {
-        gridHolder = new GameObject();
-        gridHolder.name = "Grid_Holder";
-        float changeXValue = (cols / 2) - 2.5f;
-        float changeYValue = (rows / 2f) - 0.5f;
-        gridHolder.transform.position = new Vector2(startX - changeXValue, startY - changeYValue);
+        gridHolder = new GameObject(); // Creates a new game object
+        gridHolder.name = "Grid_Holder"; // setst he name of the new game object to Grid_Holder
+        float changeXValue = (cols / 2) - 2.5f; // Changes the x value from the starting x position
+        float changeYValue = (rows / 2f) - 0.5f; // Changes the y value from the starting y position
+        gridHolder.transform.position = new Vector2(startX - changeXValue, startY - changeYValue); // Centers the grid on the screen depending on the number of rows and columns
     }
 
     public static void UpdateUI(Square square = null)
     {
         if (square == null)
         {
-            instance.nameTF.text = "---";
-            instance.rowTF.text = "---";
-            instance.columnTF.text = "---";
+            instance.nameTF.text = "---"; // Changes the name text to --- if no square is selected
+            instance.rowTF.text = "---"; // Changes the row text to --- if no square is selected
+            instance.columnTF.text = "---"; // Changes the row text to --- if no square is selected
             return;
         }
 
-        instance.nameTF.text = square.name;
-        instance.rowTF.text = square.gridPosition.x.ToString();
-        instance.columnTF.text = square.gridPosition.y.ToString();
+        instance.nameTF.text = square.name; // sets the name of the square to the name of the square
+        instance.rowTF.text = square.gridPosition.x.ToString(); // sets the name of the row to the x position of the square
+        instance.columnTF.text = square.gridPosition.y.ToString(); // sets the name of the row to the y position of the square
     }
 
     void BuildGrid()
     {
-        squareLocation = new List<Square>();
+        squareLocation = new List<Square>(); // Creates a new list to store the squares in
         for (int i = 0; i < rows; i++)
         {
             for (int j = 0; j < cols; j++)
             {
-                Square square = Instantiate(squarePrefab, gridHolder.transform);
-                Vector2 newPos = new Vector2(j + (SPACER * j), i + (SPACER * i));
-                square.transform.localPosition = newPos;
-                square.name = "Square_" + i + "_" + j;
-                square.gridPosition = new Vector2Int(i, j);
-                square.hiddenColor = GetRandomColor();
-                numberOfSquares++;
-                squareLocation.Add(square);
+                Square square = Instantiate(squarePrefab, gridHolder.transform); // creates a square based on the squarePrefab in the grid
+                Vector2 newPos = new Vector2(j + (SPACER * j), i + (SPACER * i)); // Spaces out the squares from eachother
+                square.transform.localPosition = newPos; // move the square to the new position
+                square.name = "Square_" + i + "_" + j; // creates the squares name to Square_[row value]_[column value]
+                square.gridPosition = new Vector2Int(i, j); // creates a new vector2 for the grid position
+                square.hiddenColor = GetRandomColor(); // sets the square's hidden color to a random hidden color from the color list
+                numberOfSquares++; // increases the numberOfSquares by 1
+                squareLocation.Add(square); // adds the square to the squareLocatoin list
             }
         }
     }
@@ -191,165 +197,173 @@ public class GameManager : MonoBehaviour
     {
         foreach (Color color in squareColorsArray)
         {
-            squareColorsList.Add(color);
-            squareColorsList.Add(color);
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x6")
+            squareColorsList.Add(color); // Adds each color once to the list
+            squareColorsList.Add(color); // Adds each color once to the list
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x6") // Checks the active scene to see if another set of colors needs to be added
             {
-                squareColorsList.Add(color);
+                squareColorsList.Add(color); // Adds each color once to the list
             }
-            else if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+            else if (SceneManager.GetActiveScene().name == "MatchingGame_4x8") // Checks the active scene to see if two sets of colors needs to be added
             {
-                squareColorsList.Add(color);
-                squareColorsList.Add(color);
+                squareColorsList.Add(color); // Adds each color once to the list
+                squareColorsList.Add(color); // Adds each color once to the list
             }
-            else if (SceneManager.GetActiveScene().name == "MatchingGame_5x8")
+            else if (SceneManager.GetActiveScene().name == "MatchingGame_5x8") // Checks the active scene to see if three sets of colors needs to be added
             {
-                squareColorsList.Add(color);
-                squareColorsList.Add(color);
-                squareColorsList.Add(color);
+                squareColorsList.Add(color); // Adds each color once to the list
+                squareColorsList.Add(color); // Adds each color once to the list
+                squareColorsList.Add(color); // Adds each color once to the list
             }
         }
     }
 
     public Color GetRandomColor()
     {
-        int rNum = Random.Range(0, squareColorsList.Count);
-        Color color = squareColorsList[rNum];
-        squareColorsList.RemoveAt(rNum);
-        return color;
+        int rNum = Random.Range(0, squareColorsList.Count); // Gets a random number based on the number of squares in the list
+        Color color = squareColorsList[rNum]; // gets the color of the square based on the selected number
+        squareColorsList.RemoveAt(rNum); // removes the squares color from the squares color list
+        return color; // returns the color
     }
 
     public static void OnDown(Square square = null)
     {
-        if (instance.firstSquare == null)
+        if (instance.firstSquare == null) // checks if the first square is null
         {
-            instance.FirstTurn(square);
+            instance.FirstTurn(square); // calls the first turn function based on square
         }
-        else if (instance.secondSquare == null)
+        else if (instance.secondSquare == null) // checks if the second square is null
         {
-            instance.SecondTurn(square);
+            instance.SecondTurn(square); // calls the second turn function based on square
         }
-        else if (instance.thirdSquare == null && SceneManager.GetActiveScene().name == "MatchingGame_4x6")
+        else if (instance.thirdSquare == null && SceneManager.GetActiveScene().name == "MatchingGame_4x6") // Checks if the third square is null and if the active scene is correct
         {
-            instance.ThirdTurn(square);
+            instance.ThirdTurn(square); // calls the third turn function based on square
         }
-        else if (SceneManager.GetActiveScene().name == "MatchingGame_4x8")
+        else if (SceneManager.GetActiveScene().name == "MatchingGame_4x8") // Checks if the active scene is correct
         {
-            if (instance.thirdSquare != null)
+            if (instance.thirdSquare != null) // checks if the third square has been filled
             {
-                instance.FourthTurn(square);
+                instance.FourthTurn(square); // calls the fourth turn function based on square
             }
-            else
+            else // otherwise, third turn is called
             {
-                instance.ThirdTurn(square);
+                instance.ThirdTurn(square); // calls the third turn function based on square
             }
         }
-        else if (SceneManager.GetActiveScene().name == "MatchingGame_5x8")
+        else if (SceneManager.GetActiveScene().name == "MatchingGame_5x8") // Checks if the active scene is correct
         {
-            if (instance.fourthSquare != null)
+            if (instance.fourthSquare != null) // checks if the fourth square has been filled
             {
-                instance.FifthTurn(square);
+                instance.FifthTurn(square); // calls the fifth turn function based on square
             }
-            else if (instance.thirdSquare != null)
+            else if (instance.thirdSquare != null) // checks if the third square has been filled
             {
-                instance.FourthTurn(square);
+                instance.FourthTurn(square);// calls the fourth turn function based on square
             }
-            else
+            else // Otherwise, the thrid turn is called
             {
-                instance.ThirdTurn(square);
+                instance.ThirdTurn(square); // calls the third turn function based on square
             }
         }
     }
 
     private void Update()
     {
-        Vector2 position = touchPositionAction.ReadValue<Vector2>();
-        Debug.Log(position);
-        KeepColorVisible();
-        CheckTimer();
+        Vector2 position = touchPositionAction.ReadValue<Vector2>(); // updates the position value based on the where the screen is clicked/touched
+        Debug.Log(position); // Debugs the position of the touch
+        KeepColorVisible(); // Keeps the color visible of the color
+        CheckTimer(); // calls the CheckTimer function
     }
 
     // square is not equal to an object in the new system
     void FirstTurn(Square square = null)
     {
-        instance.firstSquare = square;
-        firstColor = square.hiddenColor; // Error occurs here
-        square.ShowColor();
+        instance.firstSquare = square; // firstSquare is set to the selected square
+        firstColor = square.hiddenColor; // firstColor is set to the square's hidden color
+        square.ShowColor(); // The hidden color is revealed
     }
 
     // square is not equal to an object in the new system
     void SecondTurn(Square square = null)
     {
-        if (instance.secondSquare == null)
+        if (instance.secondSquare == null) // Checks if second square has nothing stored in it
         {
-            instance.secondSquare = square;
-            secondColor = square.hiddenColor;
-            square.ShowColor();
-            if (firstSquare == instance.secondSquare)
+            instance.secondSquare = square; // secondSquare is set to the selected square
+            secondColor = square.hiddenColor; // secondColor is set to the square's hidden color
+            square.ShowColor(); // shows the hidden color
+            if (firstSquare == instance.secondSquare) // checks if the first and second square are the same
             {
+                // resets the secondSquare value and the color of secondColor
                 instance.secondSquare = null;
                 secondColor = Color.black;
             }
+            // Checks if the scene is correct and that the second square is has a square stored in it
             if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" || SceneManager.GetActiveScene().name == "MatchingGame_4X4" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && instance.secondSquare != null)
             {
-                StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare));
+                StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare)); // Calls CheckMatchTwo function
             }
         }
     }
 
     void ThirdTurn(Square square = null)
     {
-        if (instance.thirdSquare == null)
+        if (instance.thirdSquare == null) // Checks if the third square has nothing stored in it
         {
-            instance.thirdSquare = square;
-            thirdColor = square.hiddenColor;
-            square.ShowColor();
-            if (secondSquare == instance.thirdSquare)
+            instance.thirdSquare = square; // thridSquare is set to the selected square
+            thirdColor = square.hiddenColor; // thirdColor is set to the square's hidden color
+            square.ShowColor(); // shows the hidden color
+            if (secondSquare == instance.thirdSquare) // Checks if the secondSquare equals the thirdSquare
             {
+                // resets the thirdSquare value and the hidden color
                 instance.thirdSquare = null;
                 thirdColor = Color.black;
             }
+            // Checks if the scene is correct and that thirdSquare has a square stored in it
             if (SceneManager.GetActiveScene().name == "MatchingGame_4x6" && instance.thirdSquare != null)
             {
-                StartCoroutine(instance.CheckMatchThree(firstSquare, secondSquare, thirdSquare));
+                StartCoroutine(instance.CheckMatchThree(firstSquare, secondSquare, thirdSquare)); // Calls CheckMatchThree function
             }
         }
     }
 
     void FourthTurn(Square square = null)
     {
-        if (instance.fourthSquare == null)
+        if (instance.fourthSquare == null) // Checks if the fourth square hasn othing stored in it
         {
-            instance.fourthSquare = square;
-            fourthColor = square.hiddenColor;
-            square.ShowColor();
-            if (thirdSquare == instance.fourthSquare)
+            instance.fourthSquare = square; // fourthSquare is set to the selected square
+            fourthColor = square.hiddenColor; // fourthSquare is set to the squares hidden color
+            square.ShowColor(); // shows the hidden color
+            if (thirdSquare == instance.fourthSquare) // checks if the third square is equal to the fourth square
             {
+                // resets the fourthSquare and fourthColor
                 instance.fourthSquare = null;
                 fourthColor = Color.black;
             }
+            // Checks if the scene is correct scene and that fourthSquare has a square stored in it
             if (SceneManager.GetActiveScene().name == "MatchingGame_4x8" && instance.fourthSquare != null)
             {
-                StartCoroutine(instance.CheckMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare));
+                StartCoroutine(instance.CheckMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare)); // calls the CheckMatchFour Function
             }
         }
     }
 
     void FifthTurn(Square square = null)
     {
-        if (instance.fifthSquare == null)
+        if (instance.fifthSquare == null) // Checks if the fifth square has nothing stored in it
         {
-            instance.fifthSquare = square;
-            fifthColor = square.hiddenColor;
-            square.ShowColor();
-            if (fourthSquare == instance.fifthSquare)
+            instance.fifthSquare = square; // fifthSquare is set to the selected square
+            fifthColor = square.hiddenColor; // fourthSquare is set to the squares hidden color
+            square.ShowColor(); // shows the hidden color
+            if (fourthSquare == instance.fifthSquare) // checks if the fourth square is the same as the fifth square
             {
+                //resets fifthSquare and fifthColor
                 instance.fifthSquare = null;
                 fifthColor = Color.black;
             }
+            // Checks if the scenes is the correct scene and that fifth color has a square in it
             if (SceneManager.GetActiveScene().name == "MatchingGame_5x8" && instance.fifthSquare != null)
             {
-                StartCoroutine(instance.CheckMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare));
+                StartCoroutine(instance.CheckMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare)); // Calls the CheckMatchFive function
             }
         }
     }
