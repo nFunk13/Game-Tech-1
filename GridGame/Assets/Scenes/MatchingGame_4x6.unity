@@ -896,8 +896,8 @@ MonoBehaviour:
   fourthColor: {r: 0, g: 0, b: 0, a: 0}
   fifthColor: {r: 0, g: 0, b: 0, a: 0}
   source: {fileID: 794172394}
-  matchSound: {fileID: 8300000, guid: b35d666eb4a1a4848a96fa87b8dfc44d, type: 3}
-  noMatchSound: {fileID: 8300000, guid: 249247999d37652409937b5be2b7aff5, type: 3}
+  matchSound: {fileID: 8300000, guid: 0d4949c2b4b6d2642a2e9b6a29f2ddee, type: 3}
+  noMatchSound: {fileID: 8300000, guid: 8841e990b02669d46b92cf993646e458, type: 3}
   timer: {fileID: 280796028}
   roundCounter: {fileID: 280796027}
   numberOfSquares: 0
@@ -944,7 +944,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.475
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
