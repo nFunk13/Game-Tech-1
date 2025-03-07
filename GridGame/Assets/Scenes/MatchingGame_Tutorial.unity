@@ -1016,7 +1016,7 @@ MonoBehaviour:
   squarePrefab: {fileID: 3708562408821647677, guid: d740e36340848ec45a77f2eee46e2831, type: 3}
   startX: 0
   startY: 0
-  rows: 2
+  rows: 1
   cols: 2
   nameTF: {fileID: 157713989}
   rowTF: {fileID: 158600652}

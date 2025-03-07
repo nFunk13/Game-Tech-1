@@ -46,4 +46,19 @@ public class SwitchScenes : MonoBehaviour
     {
         touchPressAction.performed -= TouchPressed;
     }
+
+    // Tried to get Input from key to work with the new input system, but I could not figure it out
+    // Tried using the old system, but "Input." is getting an error
+    /*private void Update()
+    {
+        if (Input.GetKey(KeyCode.Escape))
+        {
+            QuitGame();
+        }
+    }
+
+    void QuitGame()
+    {
+        Application.Quit();
+    }*/
 }
