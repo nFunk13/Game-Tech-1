@@ -454,7 +454,7 @@ public class GameManager : MonoBehaviour
     void MatchTwo()
     {
         // sets the squares to be inactive
-        instance.firstSquare.SetActive(false);
+        instance.firstSquare.SetActive(false); // ***Here, for some reason, is causing in MatchingGame_4x4 ONLY. I have removed it from the build so that it works correctly
         instance.secondSquare.SetActive(false);
         // sets the instances of the squares to be null
         instance.firstSquare = null;
