@@ -1163,10 +1163,10 @@ MonoBehaviour:
   source: {fileID: 794172394}
   matchSound: {fileID: 8300000, guid: b35d666eb4a1a4848a96fa87b8dfc44d, type: 3}
   noMatchSound: {fileID: 8300000, guid: 249247999d37652409937b5be2b7aff5, type: 3}
-  timer: {fileID: 0}
-  roundCounter: {fileID: 0}
+  timer: {fileID: 404060755}
+  roundCounter: {fileID: 404060756}
   numberOfSquares: 0
-  nextScene: MatchingGame_4x4
+  nextScene: MatchingGame_4x6
   loseScene: Lose_Scene
   matchAnimation: {fileID: 5597469882490409874, guid: d5fbb2cb0b426784288fc47a93807d00, type: 3}
   noMatchAnimation: {fileID: 8744308396805576615, guid: 34904fa8f147d2c49a9c90c5c4ed116b, type: 3}

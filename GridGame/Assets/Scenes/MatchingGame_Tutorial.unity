@@ -895,8 +895,8 @@ MonoBehaviour:
   source: {fileID: 794172394}
   matchSound: {fileID: 8300000, guid: b35d666eb4a1a4848a96fa87b8dfc44d, type: 3}
   noMatchSound: {fileID: 8300000, guid: 249247999d37652409937b5be2b7aff5, type: 3}
-  timer: {fileID: 0}
-  roundCounter: {fileID: 0}
+  timer: {fileID: 861983673}
+  roundCounter: {fileID: 861983674}
   numberOfSquares: 0
   nextScene: MatchingGame_Tutorial_2
   loseScene: Lose_Scene

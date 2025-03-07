@@ -34,8 +34,8 @@ public class Square : MonoBehaviour
 
     void OnMouseExit()
     {
-        GameManager.UpdateUI(); // Calls the UpdateUI() function
-        spriteRenderer.material.color = originalColor; // sets the squares color to the original color (white)
+        //GameManager.UpdateUI(); // Calls the UpdateUI() function
+        //spriteRenderer.material.color = originalColor; // sets the squares color to the original color (white)
     }
 
     void OnMouseDown()

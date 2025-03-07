@@ -721,5 +721,4 @@ public class GameManager : MonoBehaviour
         source.clip = noMatchSound; // Switches source clip to the noMatch sound effect
         source.Play(); // Plays the no match sound effect
     }
-
 }
