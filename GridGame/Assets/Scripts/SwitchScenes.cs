@@ -26,7 +26,6 @@ public class SwitchScenes : MonoBehaviour
         playerInput = GetComponent<PlayerInput>(); // Sets the player to be the component of PlayerInput
         touchPressAction = playerInput.actions["TouchPress"]; // TouchPressAction is set to the TouchPress action
         touchPositionAction = playerInput.actions["TouchPosition"]; // touchPositionAction is set to the TouchPosition action
-        Screen.SetResolution(1920, 1080, true); // Setting screen resolution
     }
 
     private void OnEnable()
