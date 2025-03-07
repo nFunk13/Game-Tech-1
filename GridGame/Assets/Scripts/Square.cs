@@ -34,8 +34,8 @@ public class Square : MonoBehaviour
 
     private void OnMouseOver()
     {
-        Debug.Log(name);
-        GameManager.UpdateUI(this);
+        //Debug.Log(name);
+        //GameManager.UpdateUI(this);
     }
 
     void OnMouseExit()
