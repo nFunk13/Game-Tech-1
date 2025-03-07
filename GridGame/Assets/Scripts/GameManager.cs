@@ -371,32 +371,33 @@ public class GameManager : MonoBehaviour
 
     void CreateCheckMark()
     {
-        Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION);
-        Instantiate(matchAnimation, position, Quaternion.identity);
+        Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION); // sets the position of the check mark animation
+        Instantiate(matchAnimation, position, Quaternion.identity); // creates the checkmark animation
+        MatchTwo(); // Calls match 2
     }
 
     void CreateXMark()
     {
-        Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION);
-        Instantiate(noMatchAnimation, position, Quaternion.identity);
+        Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION); // sets the position of the x mark animation
+        Instantiate(noMatchAnimation, position, Quaternion.identity); // creates the x mark animation
+        PlayNoMatchSoundEffect(); // Calls PlayNoMatchSoundEffect function
     }
 
     IEnumerator CheckMatchTwo(Square firstSquare, Square secondSquare)
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
+        // Checks if first color equals second color and  the squares are not the same square
         if (firstColor == secondColor && firstSquare != secondSquare)
         {
-            CreateCheckMark();
-            PlayMatchSoundEffect();
-            MatchTwo();
+            CreateCheckMark(); // Calls CreateCheckMark function
+            PlayMatchSoundEffect(); // Calls PlayMatchSoundEffect
             Debug.Log("Match");
         }
         else
         {
-            CreateXMark();
-            PlayNoMatchSoundEffect();
-            NoMatchTwo(firstSquare, secondSquare);
+            CreateXMark(); // Calls CreateXMark function
+            NoMatchTwo(firstSquare, secondSquare); // Calls NoMatchTwo function
             Debug.Log("NoMatch");
         }
     }
@@ -408,18 +409,17 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
+        // Checks if all the colors are the same and the squares selected are all different squares
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare)
         {
-            CreateCheckMark();
-            PlayMatchSoundEffect();
-            MatchThree();
+            CreateCheckMark(); // Calls CreateCheckMark function
+            MatchThree();  // Call MatchThree function
             Debug.Log("Match");
         }
         else
         {
-            CreateXMark();
-            PlayNoMatchSoundEffect();
-            NoMatchThree(firstSquare, secondSquare, thirdSquare);
+            CreateXMark(); // Calls CreateXMark function
+            NoMatchThree(firstSquare, secondSquare, thirdSquare); // Calls NoMatchThree function
             Debug.Log("NoMatch");
         }
     }
@@ -432,18 +432,17 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
+        // Checks if all hidden colors are the same and if all the selected squares are different squares
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare)
         {
-            CreateCheckMark();
-            PlayMatchSoundEffect();
-            MatchFour();
+            CreateCheckMark(); // Calls CreateCheckMark function
+            MatchFour(); // Calls MatchFour function
             Debug.Log("Match");
         }
         else
         {
-            CreateXMark();
-            PlayNoMatchSoundEffect();
-            NoMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare);
+            CreateXMark(); // Calls CreateXMark function
+            NoMatchFour(firstSquare, secondSquare, thirdSquare, fourthSquare); // Calls NoMatchFour function
             Debug.Log("NoMatch");
         }
     }
@@ -452,91 +451,101 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
+        // Checks if all the hidden colors are the same and if all the selected squares are different squares
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare && thirdColor == fourthColor && thirdSquare != fourthSquare && fourthColor == fifthColor && fourthSquare != fifthSquare)
         {
-            CreateCheckMark();
-            PlayMatchSoundEffect();
-            MatchFive();
+            CreateCheckMark(); // Calls the CreateCheckMark function
+            MatchFive(); // Calls MatchFive function
             Debug.Log("Match");
         }
         else
         {
-            CreateXMark();
-            PlayNoMatchSoundEffect();
-            NoMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare);
+            CreateXMark(); // Calls CreateXMark function
+            NoMatchFive(firstSquare, secondSquare, thirdSquare, fourthSquare, fifthSquare); // Calls NoMatchFive function
             Debug.Log("NoMatch");
         }
     }
 
     void MatchTwo()
     {
-        //source.clip = matchSound;
-        //source.Play();
+        // sets the squares to be inactive
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
+        // sets the instances of the squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
+        // sets the two checked colors to be black
         firstColor = Color.black;
         secondColor = Color.black;
-        numberOfSquares -= 2;
+        numberOfSquares -= 2; // Decreases numberOfSquares by 2
+        // Checks if the active scene is the right one and if the numberOfSquares equals zero
         if (SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && numberOfSquares == 0)
         {
-            SwitchScenes();
+            SwitchScenes(); // Calls SwitchScenes
         }
         if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 != 0)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            ResetBoard();
+            roundCounter.roundNumber = roundCounter.roundNumber + 1; // Increases round counter
+            ResetBoard(); // Calls ResetBoard function
         }
         else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            SwitchScenes();
+            //roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes(); // Calls SwitchScene function
         }
     }
 
     void NoMatchTwo(Square firstSquare, Square secondSquare)
     {
+        // Resets the color of the first two squares
         instance.firstSquare.ResetColor();
         instance.secondSquare.ResetColor();
+        // Sets the instances of the first two squares to null
         instance.firstSquare = null;
         instance.secondSquare = null;
+        // resets the first and second color to black
         firstColor = Color.black;
         secondColor = Color.black;
     }
 
     void MatchThree()
     {
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
         thirdColor = Color.black;
+        // Sets the instance squares to be inactive
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
         instance.thirdSquare.SetActive(false);
+        // Sets the instance squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
-        numberOfSquares -= 3;
+        numberOfSquares -= 3; // Decreases numberOfSquares by 3
         if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 != 0)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            ResetBoard();
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;  // Increases round counter
+            ResetBoard(); // Calls ResetBoard function
         }
         else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            SwitchScenes();
+            //roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes(); // Calls SwitchScene function
         }
     }
 
     void NoMatchThree(Square firstSquare, Square secondSquare, Square thirdSquare)
     {
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
         thirdColor = Color.black;
+        // Resets the instance squares's color to the original color
         instance.firstSquare.ResetColor();
         instance.secondSquare.ResetColor();
         instance.thirdSquare.ResetColor();
+        // Sets the instance squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
@@ -544,41 +553,47 @@ public class GameManager : MonoBehaviour
 
     void MatchFour()
     {
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
         thirdColor = Color.black;
         fourthColor = Color.black;
+        // Sets the instance squares to be inactive
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
         instance.thirdSquare.SetActive(false);
         instance.fourthSquare.SetActive(false);
+        // Sets the instance squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
         instance.fourthSquare = null;
-        numberOfSquares -= 4;
+        numberOfSquares -= 4; // Decreases numberOfSquares by 3
         if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 != 0)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            ResetBoard();
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;  // Increases round counter
+            ResetBoard(); // Calls ResetBoard function
         }
         else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            SwitchScenes();
+            //roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes(); // Calls SwitchScene function
         }
     }
 
     void NoMatchFour(Square firstSquare, Square secondSquare, Square thirdSquare, Square fourthSquare)
     {
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
         thirdColor = Color.black;
         fourthColor = Color.black;
+        // Resets the instance squares's color to the original color
         instance.firstSquare.ResetColor();
         instance.secondSquare.ResetColor();
         instance.thirdSquare.ResetColor();
         instance.fourthSquare.ResetColor();
+        // Sets the instance squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
@@ -587,46 +602,52 @@ public class GameManager : MonoBehaviour
 
     void MatchFive()
     {
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
         thirdColor = Color.black;
         fourthColor = Color.black;
         fifthColor = Color.black;
+        // Sets the instance squares to be inactive
         instance.firstSquare.SetActive(false);
         instance.secondSquare.SetActive(false);
         instance.thirdSquare.SetActive(false);
         instance.fourthSquare.SetActive(false);
         instance.fifthSquare.SetActive(false);
+        // Sets the instance squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
         instance.fourthSquare = null;
         instance.fifthSquare = null;
-        numberOfSquares -= 5;
+        numberOfSquares -= 5; // Decreases numberOfSquares by 3
         if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 != 0)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            ResetBoard();
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;  // Increases round counter
+            ResetBoard(); // Calls ResetBoard function
         }
         else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1;
-            SwitchScenes();
+            //roundCounter.roundNumber = roundCounter.roundNumber + 1;
+            SwitchScenes(); // Calls SwitchScene function
         }
     }
 
     void NoMatchFive(Square firstSquare, Square secondSquare, Square thirdSquare, Square fourthSquare, Square fifthSquare)
     {
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
         thirdColor = Color.black;
         fourthColor = Color.black;
         fifthColor = Color.black;
+        // Resets the instance squares's color to the original color
         instance.firstSquare.ResetColor();
         instance.secondSquare.ResetColor();
         instance.thirdSquare.ResetColor();
         instance.fourthSquare.ResetColor();
         instance.fifthSquare.ResetColor();
+        // Sets the instance squares to be null
         instance.firstSquare = null;
         instance.secondSquare = null;
         instance.thirdSquare = null;
@@ -636,13 +657,13 @@ public class GameManager : MonoBehaviour
 
     void ResetBoard()
     {
-        if (numberOfSquares == 0)
+        if (numberOfSquares == 0) // Checks if the number of squares is zero
         {
-            ResetTimer();
-            Destroy(gridHolder);
-            InitGridHolder();
-            ColorsArrayToList();
-            BuildGrid();
+            ResetTimer(); // Calls ResetTimer function
+            Destroy(gridHolder); // Destroys gridHolder
+            InitGridHolder(); // Calls InitGridHolder
+            ColorsArrayToList(); // Calls ColorsArrayToList
+            BuildGrid(); // Calls BuildGrid
         }
     }
 
@@ -650,39 +671,39 @@ public class GameManager : MonoBehaviour
     {
         if (roundCounter.roundNumber % 3 == 0)
         {
-            timer.remainingTime = timer.timeLimitOne;
+            timer.remainingTime = timer.timeLimitOne; // Sets the time limit to the first time limit
         }
         else if (roundCounter.roundNumber % 3 == 1)
         {
-            timer.remainingTime = timer.timeLimitTwo;
+            timer.remainingTime = timer.timeLimitTwo; // Sets the time limit to the second time limit
         }
-        else if (roundCounter.roundNumber % 3 == 2)
+        else if (roundCounter.roundNumber % 3 == 2) 
         {
-            timer.remainingTime = timer.timeLimitThree;
+            timer.remainingTime = timer.timeLimitThree; // Sets the time limit to the third time limit
         }
     }
 
     void KeepColorVisible()
     {
-        if (firstSquare != null)
+        if (firstSquare != null) // Checks if the firstSquare is holding a square
         {
-            firstSquare.ShowColor();
+            firstSquare.ShowColor(); // Shows the hidden color of the firstSquare
         }
-        if (secondSquare != null)
+        if (secondSquare != null) // Checks if the secondSquare is holding a square
         {
-            secondSquare.ShowColor();
+            secondSquare.ShowColor(); // Shows the hidden color of the secondSquare
         }
-        if (thirdSquare != null)
+        if (thirdSquare != null) // Checks if the thirdSquare is holding a square
         {
-            thirdSquare.ShowColor();
+            thirdSquare.ShowColor(); // Shows the hidden color of the thirdSquare
         }
-        if (fourthSquare != null)
+        if (fourthSquare != null) // Checks if the fourthSquare is holding a square
         {
-            fourthSquare.ShowColor();
+            fourthSquare.ShowColor(); // Shows the hidden color of the fourthSquare
         }
-        if (fifthSquare != null)
+        if (fifthSquare != null) // Checks if the fifthSquare is holding a square
         {
-            fifthSquare.ShowColor();
+            fifthSquare.ShowColor(); // Shows the hidden color of the fifthSquare
         }
     }
 
@@ -691,30 +712,29 @@ public class GameManager : MonoBehaviour
      */
     void SwitchScenes()
     {
-
-        Destroy(gridHolder);
+        Destroy(gridHolder); // Destroys gridHolder
         Debug.Log("Next Scene");
-        SceneManager.LoadScene(nextScene);
+        SceneManager.LoadScene(nextScene); // Switches to the next scene
     }
 
     void CheckTimer()
     {
-        if (timer.remainingTime <= 0)
+        if (timer.remainingTime <= 0) // Checks if the timer is less than or equal to zero
         {
-            SceneManager.LoadScene(loseScene);
+            SceneManager.LoadScene(loseScene); // Changes to the lose scene
         }
     }
 
     void PlayMatchSoundEffect()
     {
-        source.clip = matchSound;
-        source.Play();
+        source.clip = matchSound; // changes source clip to the match sound effect
+        source.Play(); // plays the match sound effect
     }
 
     void PlayNoMatchSoundEffect()
     {
-        source.clip = noMatchSound;
-        source.Play();
+        source.clip = noMatchSound; // Switches source clip to the noMatch sound effect
+        source.Play(); // Plays the no match sound effect
     }
 
 }
