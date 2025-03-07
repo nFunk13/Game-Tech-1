@@ -7,7 +7,6 @@ using TMPro;
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
-using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
