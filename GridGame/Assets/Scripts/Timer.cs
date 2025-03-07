@@ -13,22 +13,23 @@ using TMPro;
 public class Timer : MonoBehaviour
 {
 
-    [SerializeField] TextMeshProUGUI timerText;
-    public float remainingTime;
+    [SerializeField] TextMeshProUGUI timerText; // Serialized field that shows the timer
+    public float remainingTime; // a float that shows the remaining time
+    // The time limit depending based on the different rounds
     public int timeLimitOne = 60;
     public int timeLimitTwo = 45;
     public int timeLimitThree = 30;
 
     private void Start()
     {
-        remainingTime = timeLimitOne;
+        remainingTime = timeLimitOne; // When it starts, remainingTime equals the first time limit
     }
 
     // Update is called once per frame
     void Update()
     {
-        remainingTime -= Time.deltaTime;
+        remainingTime -= Time.deltaTime; // remainingTime decreases based on how much time has passed
         int seconds = (int)remainingTime; // This is where I used the forum to make the timer display seconds only
-        timerText.text = seconds.ToString();
+        timerText.text = seconds.ToString(); // turns the seconds float into a string that is displayed in the UI
     }
 }
