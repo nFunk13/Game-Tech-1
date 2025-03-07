@@ -32,45 +32,39 @@ public class Square : MonoBehaviour
         mouseOverColor = mouseOverMaterial.color;
     }
 
-    private void OnMouseOver()
-    {
-        //Debug.Log(name);
-        //GameManager.UpdateUI(this);
-    }
-
     void OnMouseExit()
     {
-        GameManager.UpdateUI();
-        spriteRenderer.material.color = originalColor;
+        GameManager.UpdateUI(); // Calls the UpdateUI() function
+        spriteRenderer.material.color = originalColor; // sets the squares color to the original color (white)
     }
 
     void OnMouseDown()
     {
-        GameManager.OnDown(this);
+        GameManager.OnDown(this); // Calls the OnDown function from GameManager
     }
 
     public void SetColor(Color color)
     {
-        spriteRenderer.material.color = color;
+        spriteRenderer.material.color = color; // Sets the sprites material color to the value of color
     }
 
     public void ResetColor()
     {
-        spriteRenderer.material.color = originalColor;
+        spriteRenderer.material.color = originalColor; // Resets the sprites color to the original color
     }
 
     public void ShowColor()
     {
-        spriteRenderer.material.color = hiddenColor;
+        spriteRenderer.material.color = hiddenColor; // Reveals the hidden color of the square
     }
 
     public Color GetColor()
     {
-        return spriteRenderer.material.color;
+        return spriteRenderer.material.color; // returns the color of the sprites material
     }
 
     public void SetActive(bool isActive)
     {
-        this.gameObject.SetActive(isActive);
+        this.gameObject.SetActive(isActive); // Checks if the game object is active
     }
 }
