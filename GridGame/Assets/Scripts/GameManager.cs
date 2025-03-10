@@ -264,7 +264,8 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         Vector2 position = touchPositionAction.ReadValue<Vector2>();
-        Debug.Log(position);
+        Debug.Log(firstSquare);
+        Debug.Log(secondSquare);
         KeepColorVisible();
         CheckTimer();
     }
@@ -290,7 +291,7 @@ public class GameManager : MonoBehaviour
                 instance.secondSquare = null;
                 secondColor = Color.black;
             }
-            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4" || SceneManager.GetActiveScene().name == "MatchingGame_4X4" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && instance.secondSquare != null)
+            if (SceneManager.GetActiveScene().name == "MatchingGame_4x4_TEST" || SceneManager.GetActiveScene().name == "MatchingGame_4X4" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && instance.secondSquare != null)
             {
                 StartCoroutine(instance.CheckMatchTwo(firstSquare, secondSquare));
             }
@@ -358,7 +359,7 @@ public class GameManager : MonoBehaviour
     {
         Vector2 position = new Vector2(X_POS_ANIMATION, Y_POS_ANIMATION); // sets the position of the check mark animation
         Instantiate(matchAnimation, position, Quaternion.identity); // creates the checkmark animation
-        MatchTwo(); // Calls match 2
+        PlayMatchSoundEffect(); // Calls PlayMatchSoundEffect
     }
 
     void CreateXMark()
@@ -372,11 +373,13 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         Debug.Log("CheckMatch");
+        Debug.Log(firstSquare);
+        Debug.Log(secondSquare);
         // Checks if first color equals second color and  the squares are not the same square
         if (firstColor == secondColor && firstSquare != secondSquare)
         {
             CreateCheckMark(); // Calls CreateCheckMark function
-            PlayMatchSoundEffect(); // Calls PlayMatchSoundEffect
+            MatchTwo(); // Calls match 2
             Debug.Log("Match");
         }
         else
@@ -453,24 +456,19 @@ public class GameManager : MonoBehaviour
 
     void MatchTwo()
     {
-        // sets the squares to be inactive
-        instance.firstSquare.SetActive(false); // ***Here, for some reason, is causing in MatchingGame_4x4 ONLY. I have removed it from the build so that it works correctly
-        instance.secondSquare.SetActive(false);
-        // sets the instances of the squares to be null
-        instance.firstSquare = null;
-        instance.secondSquare = null;
-        // sets the two checked colors to be black
+        // sets the color that is check to be black
         firstColor = Color.black;
         secondColor = Color.black;
-        numberOfSquares -= 2; // Decreases numberOfSquares by 2
-        // Checks if the active scene is the right one and if the numberOfSquares equals zero
-        if (SceneManager.GetActiveScene().name == "MatchingGame_Tutorial" || SceneManager.GetActiveScene().name == "MatchingGame_Tutorial_2" && numberOfSquares == 0)
-        {
-            SwitchScenes(); // Calls SwitchScenes
-        }
+        // Sets the instance squares to be inactive
+        instance.firstSquare.SetActive(false);
+        instance.secondSquare.SetActive(false);
+        // Sets the instance squares to be null
+        instance.firstSquare = null;
+        instance.secondSquare = null;
+        numberOfSquares -= 3; // Decreases numberOfSquares by 3
         if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 != 0)
         {
-            roundCounter.roundNumber = roundCounter.roundNumber + 1; // Increases round counter
+            roundCounter.roundNumber = roundCounter.roundNumber + 1;  // Increases round counter
             ResetBoard(); // Calls ResetBoard function
         }
         else if (numberOfSquares == 0 && (roundCounter.roundNumber + 1) % 3 == 0 && (roundCounter.roundNumber + 1) > 2)
