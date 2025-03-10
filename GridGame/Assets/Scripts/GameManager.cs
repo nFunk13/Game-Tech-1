@@ -123,7 +123,6 @@ public class GameManager : MonoBehaviour
             Vector3 testPos = Camera.main.ScreenToWorldPoint(position); // Creates a position in the worldview based on position
             testPos.z = 1;
             RaycastHit2D hit = Physics2D.Raycast(testPos, Vector3.zero); // Sets hit to equal that of where ever the screen has been clicked or touched
-            Debug.Log(Camera.main.ScreenToWorldPoint(position));
             if (hit) // Checks if a square has been hit
             {
                 for (int i = 0; i < squareLocation.Count; i++)
@@ -372,9 +371,9 @@ public class GameManager : MonoBehaviour
     IEnumerator CheckMatchTwo(Square firstSquare, Square secondSquare)
     {
         yield return new WaitForSeconds(1);
-        Debug.Log("CheckMatch");
-        Debug.Log(firstSquare);
-        Debug.Log(secondSquare);
+        //Debug.Log("CheckMatch");
+        Debug.Log(firstSquare + "CheckMatchTwo");
+        Debug.Log(secondSquare + "CheckMatchTwo");
         // Checks if first color equals second color and  the squares are not the same square
         if (firstColor == secondColor && firstSquare != secondSquare)
         {
@@ -396,7 +395,6 @@ public class GameManager : MonoBehaviour
     IEnumerator CheckMatchThree(Square firstSquare, Square secondSquare, Square thirdSquare)
     {
         yield return new WaitForSeconds(1);
-        Debug.Log("CheckMatch");
         // Checks if all the colors are the same and the squares selected are all different squares
         if (firstColor == secondColor && firstSquare != secondSquare && secondColor == thirdColor && secondSquare != thirdSquare)
         {
@@ -670,23 +668,23 @@ public class GameManager : MonoBehaviour
     {
         if (firstSquare != null) // Checks if the firstSquare is holding a square
         {
-            firstSquare.ShowColor(); // Shows the hidden color of the firstSquare
+            instance.firstSquare.ShowColor(); // Shows the hidden color of the firstSquare
         }
         if (secondSquare != null) // Checks if the secondSquare is holding a square
         {
-            secondSquare.ShowColor(); // Shows the hidden color of the secondSquare
+            instance.secondSquare.ShowColor(); // Shows the hidden color of the secondSquare
         }
         if (thirdSquare != null) // Checks if the thirdSquare is holding a square
         {
-            thirdSquare.ShowColor(); // Shows the hidden color of the thirdSquare
+            instance.thirdSquare.ShowColor(); // Shows the hidden color of the thirdSquare
         }
         if (fourthSquare != null) // Checks if the fourthSquare is holding a square
         {
-            fourthSquare.ShowColor(); // Shows the hidden color of the fourthSquare
+            instance.fourthSquare.ShowColor(); // Shows the hidden color of the fourthSquare
         }
         if (fifthSquare != null) // Checks if the fifthSquare is holding a square
         {
-            fifthSquare.ShowColor(); // Shows the hidden color of the fifthSquare
+            instance.fifthSquare.ShowColor(); // Shows the hidden color of the fifthSquare
         }
     }
 
@@ -696,7 +694,7 @@ public class GameManager : MonoBehaviour
     void SwitchScenes()
     {
         Destroy(gridHolder); // Destroys gridHolder
-        Debug.Log("Next Scene");
+        //Debug.Log("Next Scene");
         SceneManager.LoadScene(nextScene); // Switches to the next scene
     }
 
