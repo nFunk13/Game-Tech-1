@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Start_Scene.unity
+    guid: c7cfe8c6da2b8994e95f57ed58564866
+  - enabled: 1
     path: Assets/Scenes/VerticalShooter.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/End2_Scene.unity
+    guid: 8f8389cdf1a305246b957458fd0190fe
   m_configObjects: {}
