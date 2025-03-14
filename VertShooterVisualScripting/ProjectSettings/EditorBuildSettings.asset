@@ -12,6 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/VerticalShooter.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/End2_Scene.unity
-    guid: 8f8389cdf1a305246b957458fd0190fe
+    path: Assets/Scenes/End_Scene.unity
+    guid: fceef92d389b91f4686da4907a187730
   m_configObjects: {}
